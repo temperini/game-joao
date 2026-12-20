@@ -602,8 +602,8 @@ function hash(n) { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s 
 
 /* ---------------- Heróis ---------------- */
 const HEROES = [
-  { id: "joao",     name: "João",     color: "#e85d04", speed: 1.08, jump: 1.08, trait: "O herói principal da corrida!", power: "Turbo do João" },
-  { id: "sonic",    name: "Sonic",    color: "#1477ff", speed: 1.15, jump: 1.00, trait: "O mais rápido de todos!",      power: "Dash Relâmpago" },
+  { id: "joao",     name: "João",     color: "#e85d04", speed: 1.08, jump: 1.08, trait: "O herói principal! Pulo 2× = foguete que derrota inimigos!", power: "Turbo do João" },
+  { id: "sonic",    name: "Sonic",    color: "#1477ff", speed: 1.15, jump: 1.00, trait: "O mais rápido! Pulo 2× = giro que derrota inimigos!", power: "Dash Relâmpago" },
   { id: "tails",    name: "Tails",    color: "#f59e0b", speed: 1.00, jump: 1.02, trait: "Segura PULAR e ele voa!",     power: "Voo das Caudas" },
   { id: "knuckles", name: "Knuckles", color: "#e11d2e", speed: 1.05, jump: 0.97, trait: "Quebra caixas correndo!",     power: "Terremoto" },
   { id: "mario",    name: "Mario",    color: "#e52521", speed: 1.06, jump: 1.11, trait: "Pulo super alto!",            power: "Estrela Dourada" },
@@ -671,6 +671,7 @@ function resetPlayer() {
     coyote: 0, jumpBuffer: 0, sliding: 0, slideHeld: false, jumpHeld: false,
     invincible: 0, shield: false, powerTimer: 0, boostTimer: 0, stumble: 0,
     flyTime: 0, slam: false, phase: 0, lastSafeX: 180, squash: 0, dead: false,
+    spinTimer: 0, spinAngle: 0, rocketTimer: 0,
   });
 }
 function resetRun() {
@@ -1157,6 +1158,8 @@ const AudioFX = {
   spring() { this.tone(240, 0.3, "square", 0.1, 1500); },
   boost() { this.noise(0.45, 0.14, 2400); this.tone(440, 0.4, "sawtooth", 0.05, 1320); },
   slideSnd() { this.noise(0.28, 0.07, 1100); },
+  spin() { this.noise(0.5, 0.13, 2600); this.tone(900, 0.45, "sawtooth", 0.045, 2400); this.tone(1500, 0.4, "sine", 0.07, 3000, 0.05); },
+  rocket() { this.noise(0.62, 0.16, 900); this.tone(180, 0.6, "sawtooth", 0.07, 720); this.tone(1400, 0.35, "sine", 0.05, 2600, 0.08); },
   breakSnd() { this.noise(0.22, 0.2, 500); this.tone(150, 0.2, "triangle", 0.14, 60); },
   checkpoint() { [659, 784, 1046].forEach((f, i) => this.tone(f, 0.22, "triangle", 0.12, null, i * 0.09)); },
   power() { [523, 659, 784, 1046, 1318].forEach((f, i) => this.tone(f, 0.3, "triangle", 0.14, null, i * 0.07)); this.noise(0.5, 0.08, 3200); },
@@ -1589,6 +1592,55 @@ function shoe(c, x, y, color, stripe) {
   if (stripe) rr(c, x - 4, y - 7, 7, 13, 3, stripe);
 }
 /* Desenha um herói de perfil correndo. Origem = pés, altura ≈ 88 unidades. */
+/* Sonic em forma de bola girando (giro no ar do pulo duplo) */
+function drawSpinBall(c, x, y, angle) {
+  const cx = x + 4, cy = y - 44, r = 35;
+  c.save();
+  // halo de velocidade
+  c.strokeStyle = "rgba(125,211,252,.55)"; c.lineWidth = 6;
+  c.beginPath(); c.arc(cx, cy, r + 9, angle * 1.4, angle * 1.4 + 4.2); c.stroke();
+  c.strokeStyle = "rgba(255,255,255,.7)"; c.lineWidth = 3.5;
+  c.beginPath(); c.arc(cx, cy, r + 15, -angle * 1.1, -angle * 1.1 + 3.4); c.stroke();
+  // corpo da bola
+  const g = c.createRadialGradient(cx - 12, cy - 14, 6, cx, cy, r + 4);
+  g.addColorStop(0, "#5db9ff"); g.addColorStop(0.55, "#1477ff"); g.addColorStop(1, "#0a4fc4");
+  c.fillStyle = g;
+  c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.fill();
+  c.clip();
+  // espinhos girando (faixas curvas escuras e claras)
+  for (let i = 0; i < 3; i++) {
+    const a = angle + i * (Math.PI * 2 / 3);
+    c.strokeStyle = i % 2 ? "rgba(10,60,160,.85)" : "rgba(140,210,255,.9)";
+    c.lineWidth = 11; c.lineCap = "round";
+    c.beginPath(); c.arc(cx, cy, r - 9, a, a + 1.5); c.stroke();
+    c.strokeStyle = "rgba(10,60,160,.55)"; c.lineWidth = 7;
+    c.beginPath(); c.arc(cx, cy, r - 22, a + 0.9, a + 2.2); c.stroke();
+  }
+  // barriga bege girando
+  const ba = angle * 1.0 + 2.1;
+  ell(c, cx + Math.cos(ba) * 15, cy + Math.sin(ba) * 15, 13, 10, "#f7d7ae", ba);
+  // luva branca em borrão
+  const ga = angle + 3.6;
+  ell(c, cx + Math.cos(ga) * 24, cy + Math.sin(ga) * 24, 10, 7.5, "#ffffff", ga + 1.2);
+  // tênis vermelho em borrão
+  const sa = angle + 5.4;
+  ell(c, cx + Math.cos(sa) * 25, cy + Math.sin(sa) * 25, 13, 8, "#e52521", sa + 1.2);
+  ell(c, cx + Math.cos(sa) * 25, cy + Math.sin(sa) * 25 + 3, 12, 3.5, "#ffffff", sa + 1.2);
+  c.restore();
+  // brilho
+  ell(c, cx - 13, cy - 17, 12, 7, "rgba(255,255,255,.75)", -0.6);
+}
+/* Chama do foguete do João (propulsão do pulo duplo) */
+function drawRocketFlame(c, x, y) {
+  const fx = x - 40, fy = y - 26; // pés do João deitado em pose de foguete
+  const flick = 0.84 + Math.sin(timeNow * 43) * 0.16 + Math.sin(timeNow * 71) * 0.07;
+  const layers = [[96, "#ff5d3a", 22], [74, "#ff9a1a", 16], [50, "#ffd21f", 11], [30, "#fff7d6", 6.5]];
+  for (const [len, col, w] of layers) {
+    const L = len * flick, ex = fx - 0.925 * L, ey = fy + 0.38 * L;
+    tri(c, fx + 0.38 * w, fy + 0.925 * w, fx - 0.38 * w, fy - 0.925 * w, ex, ey, col);
+  }
+  ell(c, fx - 6, fy + 3, 15, 11, "rgba(255,214,120,.85)", 0.4); // brilho na base
+}
 function drawHero(c, id, x, y, scale, phase, opts) {
   opts = opts || {};
   const air = !!opts.air, sliding = !!opts.sliding;
@@ -2181,11 +2233,23 @@ function pressJump() {
       P.vy = -900;
       burst(P.x, P.y - 30, ["#ff5da2", "#ffd21f", "#29b6ff", "#fff"], 24, 280, 0.6, 7, 60);
       floater(P.x, P.y - 140, "🌈 LUMI!", "#ffb3ec", 32);
+    } else if (hero().id === "joao") {
+      // FOGUETE DO JOÃO: dash no ar com propulsão curta que derrota inimigos!
+      P.vy = -460;
+      P.rocketTimer = 0.62;
+      P.boostTimer = Math.max(P.boostTimer, 0.62);
+      burst(P.x - 36, P.y - 26, ["#ff7a1a", "#ffd21f", "#fff"], 24, 300, 0.5, 7, 0);
+      floater(P.x, P.y - 138, "🚀 FOGUETE!", "#ffb347", 34);
+      AudioFX.rocket();
     } else if (hero().id === "sonic") {
-      P.vy = Math.min(P.vy, -140); P.boostTimer = Math.max(P.boostTimer, 0.42);
-      P.invincible = Math.max(P.invincible, 0.45);
-      burst(P.x - 20, P.y - 40, ["#29b6ff", "#fff", "#ffd21f"], 18, 260, 0.5, 6, 0);
-      floater(P.x, P.y - 130, "DASH!", "#7dd3fc", 30);
+      // GIRO NO AR: pulo duplo de verdade e o Sonic vira uma bola girando
+      // que derrota inimigos no contato até pousar!
+      P.vy = -920 * hero().jump;
+      P.spinTimer = 1.2; P.spinAngle = 0;
+      P.boostTimer = Math.max(P.boostTimer, 0.42);
+      burst(P.x + 4, P.y - 44, ["#29b6ff", "#7dd3fc", "#fff", "#ffd21f"], 26, 320, 0.55, 6.5, 0);
+      floater(P.x, P.y - 138, "🌀 GIRO!", "#7dd3fc", 34);
+      AudioFX.spin();
     } else {
       P.vy = -880 * hero().jump;
       burst(P.x, P.y - 6, ["#fff", "#ffe66d"], 14, 200, 0.45, 6, 200);
@@ -2214,7 +2278,7 @@ function pressSlide() {
     P.sliding = Math.max(P.sliding, zoneAt(P.x) === "ice" ? 0.98 : 0.55);
     burst(P.x - 24, P.y - 4, ["#fff", "#ffd21f"], 8, 190, 0.4, 5, 260);
   } else {
-    P.vy = Math.max(P.vy, 1250); P.slam = true;
+    P.vy = Math.max(P.vy, 1250); P.slam = true; P.rocketTimer = 0;
   }
 }
 function releaseSlide() { P.slideHeld = false; }
@@ -2423,7 +2487,7 @@ function updateProjectiles(dt) {
     if (dx * dx + dy * dy < 58 * 58) {
       pr.life = 0;
       const stomping = P.vy > 130 && P.y < pr.y + 22;
-      if (stomping || P.powerTimer > 0 || G.secretActive) {
+      if (stomping || P.powerTimer > 0 || G.secretActive || P.spinTimer > 0 || P.rocketTimer > 0) {
         addScore(50, pr.x, pr.y - 56, "💥");
         burst(pr.x, pr.y, ["#cbd5e1", "#ffd21f", "#fff"], 24, 320, 0.7, 7);
         AudioFX.stomp();
@@ -2491,6 +2555,26 @@ function updatePlaying(dt) {
   P.squash = lerp(P.squash, 0, dt * 10);
 
   const speed = playerSpeed();
+  if (P.spinTimer > 0) { // giro do Sonic: gira até pousar, com rastro azul
+    P.spinAngle += dt * 24;
+    P.spinTimer -= dt;
+    if (!P.grounded) P.spinTimer = Math.max(P.spinTimer, 0.3);
+    if (particles.length < 460) for (let i = 0; i < 2; i++) {
+      const a = P.spinAngle + i * Math.PI + Math.random() * 0.7;
+      particles.push({ x: P.x + 4 + Math.cos(a) * 36, y: P.y - 44 + Math.sin(a) * 36,
+        vx: -speed * 0.25, vy: 0, life: .32, maxLife: .32, size: 5 + Math.random() * 4,
+        color: ["#29b6ff", "#7dd3fc", "#fff"][Math.floor(Math.random() * 3)], grav: 0, shape: "dot", rot: 0 });
+    }
+  }
+  if (P.rocketTimer > 0) { // propulsão do foguete: chamas e fumaça pra trás
+    P.rocketTimer -= dt;
+    if (particles.length < 460) for (let i = 0; i < 3; i++)
+      particles.push({ x: P.x - 46 - Math.random() * 30, y: P.y - 24 + (Math.random() - .5) * 18,
+        vx: -speed * 0.72 - Math.random() * 170, vy: (Math.random() - .5) * 95,
+        life: .4, maxLife: .4, size: 6 + Math.random() * 8,
+        color: ["#ff7a1a", "#ffd21f", "#ff5d3a", "#ffffff"][Math.floor(Math.random() * 4)],
+        grav: 0, shape: "dot", rot: 0 });
+  }
   // plataforma móvel carrega o herói junto
   if (P.standPlat && P.grounded) {
     P.x += platX(P.standPlat) - P.standPX;
@@ -2537,6 +2621,10 @@ function updatePlaying(dt) {
     } else if (id === "knuckles" && P.vy > 0) { P.vy = Math.min(P.vy, 150); grav = 500; }
     else if (id === "luigi" && P.vy > 0) { P.vy = Math.min(P.vy, 225); grav = 700; }
   }
+  if (P.rocketTimer > 0 && !P.grounded) { // foguete: sobe um pouquinho e voa reto
+    grav = 0;
+    P.vy = lerp(P.vy, -70, dt * 6);
+  }
   const inWind = !P.grounded && zoneAt(P.x) === "wind";
   if (inWind) {
     grav *= 0.4;
@@ -2580,7 +2668,7 @@ function updatePlaying(dt) {
     }
   }
   if (P.grounded) {
-    P.coyote = 0.11; P.jumps = 0; P.flyTime = 0;
+    P.coyote = 0.11; P.jumps = 0; P.flyTime = 0; P.spinTimer = 0; P.rocketTimer = 0;
     if (!wasGrounded) {
       P.squash = 0.3;
       burst(P.x, P.y - 2, ["#ffffff"], 7, 140, 0.35, 5, 260);
@@ -2881,9 +2969,10 @@ function updatePlaying(dt) {
     }
     if (e.dead) continue;
     const dx = pcx - e.x, dy = pcy - ey;
-    if (dx * dx + dy * dy < radius * radius) {
+    const reach = radius + (P.spinTimer > 0 || P.rocketTimer > 0 ? 16 : 0); // giro/foguete alcançam mais longe
+    if (dx * dx + dy * dy < reach * reach) {
       const stomping = P.vy > 130 && P.y < ey + 26;
-      const powered = P.powerTimer > 0 || G.secretActive;
+      const powered = P.powerTimer > 0 || G.secretActive || P.spinTimer > 0 || P.rocketTimer > 0; // giro e foguete derrotam no contato!
       const spiky = e.kind === "hedgehog" || e.kind === "lavaball" || e.kind === "spikeball";
       if (e.kind === "turtle" && e.state === "patrol" && (stomping || powered)) {
         e.state = "shell"; e.squash = 0.3; // virou casco!
@@ -4467,13 +4556,20 @@ function render() {
     ctx.translate(P.x, P.y);
     ctx.scale(1 + P.squash * 0.35, 1 - P.squash * 0.3);
     ctx.translate(-P.x, -P.y);
-    const flip = (!P.grounded && P.jumps >= 2 && heroId() !== "tails" && heroId() !== "knuckles" && heroId() !== "lumi" && P.vy < 260)
+    const flip = (!P.grounded && P.jumps >= 2 && heroId() !== "tails" && heroId() !== "knuckles" && heroId() !== "lumi" && heroId() !== "joao" && P.vy < 260)
       ? clamp((260 - P.vy) / 900, 0, 1) * Math.PI * 2 * 0.82 : 0;
-    drawHero(ctx, heroId(), P.x, P.y, 1, P.phase, {
-      air: !P.grounded, sliding: P.sliding > 0 && P.grounded,
-      flying: heroId() === "tails" && !P.grounded && P.jumpHeld && P.jumps >= 2,
-      flip: flip || undefined,
-    });
+    if (P.spinTimer > 0 && heroId() === "sonic") {
+      drawSpinBall(ctx, P.x, P.y, P.spinAngle); // bola girando que derrota inimigos!
+    } else if (P.rocketTimer > 0 && heroId() === "joao") {
+      drawRocketFlame(ctx, P.x, P.y); // foguete com propulsão que derrota inimigos!
+      drawHero(ctx, "joao", P.x, P.y, 1, P.phase, { air: true, flip: 1.18 });
+    } else {
+      drawHero(ctx, heroId(), P.x, P.y, 1, P.phase, {
+        air: !P.grounded, sliding: P.sliding > 0 && P.grounded,
+        flying: heroId() === "tails" && !P.grounded && P.jumpHeld && P.jumps >= 2,
+        flip: flip || undefined,
+      });
+    }
     ctx.restore();
     ctx.font = "800 21px 'Baloo 2', sans-serif"; ctx.textAlign = "center";
     ctx.fillStyle = "#ffe66d";
