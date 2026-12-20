@@ -291,10 +291,10 @@
     padding: .5cqw 1.4cqw; border-radius: 999px; border: 2px solid rgba(255,255,255,.35);
   }
   #btnPlay {
-    font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 2.9cqw; color: #fff;
+    font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 2.35cqw; color: #fff;
     white-space: nowrap; flex: none;
     background: linear-gradient(180deg, #4ade80, #16a34a);
-    border: .45cqw solid #fff; border-radius: 999px; padding: .7cqw 3.2cqw;
+    border: .45cqw solid #fff; border-radius: 999px; padding: .7cqw 2.3cqw;
     box-shadow: 0 .8cqw 0 #14532d, 0 18px 36px rgba(0,0,0,.45), 0 0 34px rgba(74,222,128,.75);
     animation: playPulse .7s ease-in-out infinite alternate; text-shadow: 0 3px 0 rgba(0,0,0,.25);
   }
@@ -452,7 +452,7 @@
   @keyframes comboShake { from{transform:rotate(-5deg) scale(1);} to{transform:rotate(-2deg) scale(1.07);} }
   #scorePill.record { background:linear-gradient(180deg,#ffd21f,#ff8a00); color:#5b2a00; border-color:#fff; box-shadow:0 0 26px rgba(255,190,0,.95); }
   #ghostBar { position:absolute; top:5.6cqw; left:50%; transform:translateX(-50%); z-index:19; display:none;
-    width:44cqw; font-family:"Baloo 2",sans-serif; }
+    width:54cqw; font-family:"Baloo 2",sans-serif; }
   body.in-game #ghostBar { display:block; }
   body.boss-world #ghostBar { top:10.4cqw; }
   #ghostTrack { position:relative; height:1.7cqw; border-radius:999px; background:rgba(16,10,60,.55);
@@ -509,6 +509,28 @@
     border-radius:1cqw; padding:.4cqw 1.1cqw; margin-top:.45cqw; font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.65cqw; color:#33135e; }
   .meta-empty { font-weight:900; font-size:1.55cqw; color:#9778c4; }
 
+  /* ---------- Jornada pelos 8 mundos ---------- */
+  #journeyLabel { font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.45cqw; color:#ffe66d;
+    letter-spacing:.05em; text-shadow:0 2px 8px rgba(0,0,0,.75); margin-bottom:.55cqw; }
+  .journey-strip { display:flex; gap:.55cqw; justify-content:center; margin-top:1cqw; flex-wrap:wrap; }
+  .j-dot { display:flex; flex-direction:column; align-items:center; gap:.1cqw; min-width:6.2cqw;
+    font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.3cqw; color:#9778c4;
+    background:#f3efff; border:2px solid #eadcff; border-radius:1.1cqw; padding:.35cqw .5cqw; line-height:1.15; }
+  .j-dot .j-ico { font-size:1.9cqw; line-height:1; }
+  .j-dot.done { color:#14532d; background:#eaffef; border-color:#37c94e; }
+  .j-dot.now { color:#5b2a00; background:#fff7d6; border-color:#ffb300; box-shadow:0 0 16px rgba(255,190,0,.7); }
+  .j-dot small { font-size:1.12cqw; color:inherit; opacity:.85; }
+  #finalCard { width:min(76cqw,980px); }
+  .final-total { margin-top:.4cqw; font-family:"Baloo 2",sans-serif; font-weight:800; font-size:6.4cqw; line-height:1;
+    color:#b96a00; text-shadow:0 .35cqw 0 #ffe66d, 0 1cqw 2.4cqw rgba(255,170,0,.45); }
+  .final-total small { display:block; font-size:1.6cqw; letter-spacing:.14em; color:#9778c4; text-shadow:none; }
+  .world-results { margin:1cqw auto 0; max-width:52cqw; text-align:left;
+    font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.65cqw; color:#33135e;
+    display:grid; grid-template-columns:1fr 1fr; gap:.45cqw .8cqw; }
+  .world-results .row { display:flex; justify-content:space-between; gap:1cqw; background:#fff;
+    border:2px solid #eadcff; border-radius:1cqw; padding:.32cqw 1cqw; }
+  .world-results .row small { color:#9778c4; font-size:1.2cqw; }
+
   @media (prefers-reduced-motion: reduce) {
     .hero-card.selected, #btnPlay, #combo.tier5, .record-banner.new, .big-btn.giant, #btnPower.ready, .phone, .orbit-ring, .orbit-coin, #secretHint, #secretCard .secret-emoji { animation: none; }
   }
@@ -533,7 +555,7 @@
   </div>
   <div id="bossBar" aria-label="Vida do chefão"><span>👑 REI ESPINHO</span><span id="bossHearts"></span></div>
   <div id="heat"></div>
-  <div id="ghostBar" aria-label="Tu contra o teu recorde"><div id="ghostTrack"><div id="ghostFill"></div><div id="ghostMark">👻</div></div><div id="ghostLabel"></div></div>
+  <div id="ghostBar" aria-label="Pontos da jornada contra o teu recorde, em tempo real"><div id="ghostTrack"><div id="ghostFill"></div><div id="ghostMark">👻</div></div><div id="ghostLabel"></div></div>
   <div id="combo"><span id="comboTxt"></span><div class="combo-bar"><div class="combo-fill" id="comboFill"></div></div></div>
   <div id="toast"></div>
   <button id="btnFullscreen" aria-label="Tela cheia" title="Tela cheia (F)"></button>
@@ -556,10 +578,13 @@
     <div id="menuMeta"><div class="meta-pill" id="menuRecord">🏆 Recorde: —</div><div class="meta-pill" id="menuStars">⭐ Missões: 0</div><button id="btnMeta">🏅 Conquistas · 🎯 Missões · 👨‍👩‍👧 Ranking</button></div>
     <div id="heroes" role="group" aria-label="Escolhe o teu herói"></div>
     <div id="menuBottom">
-      <div id="worlds" role="group" aria-label="Escolhe o mundo"></div>
+      <div>
+        <div id="journeyLabel">🗺️ A JORNADA · 8 MUNDOS ATÉ O CHEFÃO 👑</div>
+        <div id="worlds" role="group" aria-label="Os 8 mundos da jornada"></div>
+      </div>
       <div id="menuRight">
-        <div id="howto">⬆ Pular 2× = duplo &nbsp;·&nbsp; ⬇ Deslizar &nbsp;·&nbsp; ★ Poder &nbsp;·&nbsp; 🎵 Troca a música</div>
-        <button id="btnPlay">JOGAR ▶</button>
+        <div id="howto">⬆ Pular 2× = duplo &nbsp;·&nbsp; ⬇ Deslizar &nbsp;·&nbsp; ★ Poder</div>
+        <button id="btnPlay">JOGAR A JORNADA ▶</button>
       </div>
     </div>
   </div>
@@ -601,7 +626,6 @@
       <p>Respira fundo… a corrida te espera.</p>
       <div class="btn-row">
         <button class="big-btn btn-green" id="btnResume">Continuar ▶</button>
-        <button class="big-btn btn-blue" id="btnRestart">Recomeçar ↺</button>
         <button class="big-btn btn-purple" id="btnMenuPause">Heróis</button>
       </div>
     </div>
@@ -614,16 +638,10 @@
       <p id="finishMsg"></p>
       <div class="stats" id="finishStats"></div>
       <div id="finishRecord"></div>
+      <div class="journey-strip" id="finishStrip" aria-label="Progresso da jornada"></div>
       <div class="end-extra" id="finishExtra"></div>
-      <div class="rank-entry" id="finishRankEntry">
-        <label for="finishName">👨‍👩‍👧 Nome no ranking:</label>
-        <input id="finishName" maxlength="12" autocomplete="off" value="João">
-        <button class="big-btn btn-purple" id="btnSaveRankFinish">Salvar 🏆</button>
-      </div>
-      <div class="rank-list" id="finishRankList"></div>
       <div class="btn-row">
-        <button class="big-btn btn-green giant" id="btnAgain">▶ JOGAR DE NOVO</button>
-        <button class="big-btn btn-blue" id="btnNext">Próximo mundo ▶</button>
+        <button class="big-btn btn-green giant" id="btnNext">Próximo mundo ▶</button>
         <button class="big-btn btn-purple" id="btnMenuFinish">Heróis</button>
       </div>
     </div>
@@ -631,19 +649,37 @@
 
   <div class="overlay card-wrap" id="gameover">
     <div class="card">
-      <h2>💪 Quase, João!</h2>
-      <p id="overMsg">Os heróis acreditam em ti. Tenta outra vez — tu consegues!</p>
+      <h2 id="overTitle">💪 Quase, João!</h2>
+      <p id="overMsg">Os heróis acreditam em ti — a jornada continua!</p>
       <div id="overRecord"></div>
+      <div class="journey-strip" id="overStrip" aria-label="Progresso da jornada"></div>
       <div class="end-extra" id="overExtra"></div>
-      <div class="rank-entry" id="overRankEntry">
-        <label for="overName">👨‍👩‍👧 Nome no ranking:</label>
-        <input id="overName" maxlength="12" autocomplete="off" value="João">
-        <button class="big-btn btn-purple" id="btnSaveRankOver">Salvar 🏆</button>
-      </div>
-      <div class="rank-list" id="overRankList"></div>
       <div class="btn-row">
-        <button class="big-btn btn-green giant" id="btnRetry">▶ JOGAR DE NOVO</button>
+        <button class="big-btn btn-green giant" id="btnRetry">Próximo mundo ▶</button>
         <button class="big-btn btn-purple" id="btnMenuOver">Heróis</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay card-wrap" id="final">
+    <div class="card" id="finalCard">
+      <h2 id="finalTitle">👑 FIM DA JORNADA, JOÃO!</h2>
+      <div class="stars" id="finalStars"></div>
+      <p id="finalMsg"></p>
+      <div class="final-total"><small>PONTUAÇÃO FINAL DA JORNADA</small><span id="finalTotal">0</span></div>
+      <div id="finalRecord"></div>
+      <div class="world-results" id="finalResults" aria-label="Pontos em cada mundo"></div>
+      <div class="stats" id="finalStats"></div>
+      <div class="end-extra" id="finalExtra"></div>
+      <div class="rank-entry" id="finalRankEntry">
+        <label for="finalName">👨‍👩‍👧 Nome no ranking:</label>
+        <input id="finalName" maxlength="12" autocomplete="off" value="João">
+        <button class="big-btn btn-purple" id="btnSaveRankFinal">Salvar 🏆</button>
+      </div>
+      <div class="rank-list" id="finalRankList"></div>
+      <div class="btn-row">
+        <button class="big-btn btn-green giant" id="btnPlayAll">🔁 JOGAR TUDO DE NOVO</button>
+        <button class="big-btn btn-purple" id="btnMenuFinal">Heróis</button>
       </div>
     </div>
   </div>
@@ -660,7 +696,7 @@
         <div class="meta-rank">
           <h3>👨‍👩‍👧 Ranking da família</h3>
           <div id="metaRankList"></div>
-          <p class="meta-empty" style="margin-top:1cqw">Bate o teu recorde em cada mundo, ganha medalha de ouro e entra no ranking! 💪</p>
+          <p class="meta-empty" style="margin-top:1cqw">Passa os 8 mundos da jornada, soma tudo e entra no ranking com a pontuação final! 💪</p>
         </div>
       </div>
       <div class="btn-row">
@@ -789,7 +825,8 @@ function resetRun() {
     brainsRight: 0, brainsSeen: 0, starsGot: 0, checkpoint: 180, finished: false,
     maxHearts: 4, secretActive: false, powerTaps: 0, lastPowerTap: -9,
     prevBest: 0, recordBeaten: false, foesDown: 0, airKills: 0, maxCombo: 0,
-    missionsDoneRun: [], rankSaved: false, endInfo: null, combo5Sent: false, scoreMissionSent: false,
+    missionsDoneRun: [], endInfo: null, combo5Sent: false, scoreMissionSent: false,
+    counted: false, worldRecordToast: false,
   });
   resetBoss();
   projectiles = [];
@@ -2028,8 +2065,8 @@ function setText(id, txt) { if (hudCache[id] !== txt) { hudCache[id] = txt; $(id
 function updateHud() {
   setText("ringCount", String(G.rings));
   setText("coinCount", String(G.coins));
-  setText("scorePill", (G.recordBeaten ? "🏆 " : "⭐ ") + fmtPts(G.score));
-  $("scorePill").classList.toggle("record", !!G.recordBeaten);
+  setText("scorePill", (JOURNEY.recordBeaten ? "🏆 " : "⭐ ") + fmtPts(journeyTotal()));
+  $("scorePill").classList.toggle("record", !!JOURNEY.recordBeaten);
   const hearts = "♥".repeat(Math.max(0, G.hearts)) + "♡".repeat(Math.max(0, (G.maxHearts || 4) - G.hearts));
   if (hudCache.hearts !== hearts) {
     hudCache.hearts = hearts;
@@ -2094,7 +2131,7 @@ function addScore(base, x, y, label) {
 const SAVE_KEY = "joaoTurboSaveV1";
 const fmtPts = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 function defaultSave() {
-  return { best: WORLDS.map(() => 0), bestAll: 0, medals: WORLDS.map(() => 0),
+  return { best: WORLDS.map(() => 0), bestAll: 0, bestJourney: 0, medals: WORLDS.map(() => 0),
            missionStars: 0, missions: null, ranking: [], lastName: "João" };
 }
 let SAVE = defaultSave();
@@ -2123,10 +2160,10 @@ const MISSION_POOL = [
   { id: "air",    icon: "🌀", text: "Derrote 4 girando ou de foguete", goal: 4 },
   { id: "lumi",   icon: "⭐", text: "Ache a Lumi secreta", goal: 1 },
   { id: "brains", icon: "🧠", text: "Acerte 3 perguntas de primeira", goal: 3 },
-  { id: "finish", icon: "🏁", text: "Termine 2 corridas", goal: 2 },
+  { id: "finish", icon: "🏁", text: "Termine 2 mundos da jornada", goal: 2 },
   { id: "combo5", icon: "🔥", text: "Chegue ao combo ×5", goal: 1 },
   { id: "stars",  icon: "🌟", text: "Ache 2 estrelas secretas", goal: 2 },
-  { id: "score",  icon: "🏆", text: "Faça 4.000 pontos numa corrida", goal: 1 },
+  { id: "score",  icon: "🏆", text: "Faça 4.000 pontos num mundo", goal: 1 },
 ];
 function todayKey() { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
 function todaysMissions() {
@@ -2163,28 +2200,72 @@ function missionEvent(type, n) {
   if (changed) persistSave();
 }
 
-/* Barra fantasma: tu (preenchimento) contra o ritmo do teu recorde (👻) */
-function ghostTarget() { return G.prevBest > 0 ? G.prevBest : medalTargets(worldIdx)[0]; }
+/* ============================================================
+   JORNADA 🗺️ — uma aventura só, pelos 8 mundos em sequência.
+   Os pontos de cada mundo somam na pontuação da jornada; não
+   há repetir fase: terminou (ou perdeu os corações), avança
+   pro próximo mundo e conhece o desafio novo. Só no fim, depois
+   do Chefão, vem a pontuação final, o ranking e o
+   "jogar tudo de novo".
+   ============================================================ */
+const JOURNEY = { active: false, total: 0, results: [], prevBest: 0,
+                  recordBeaten: false, rankSaved: false, bossWon: false,
+                  totals: { rings: 0, coins: 0, brains: 0, stars: 0, foes: 0, time: 0 } };
+function resetJourney() {
+  JOURNEY.active = true;
+  JOURNEY.total = 0;
+  JOURNEY.results = [];
+  JOURNEY.prevBest = SAVE.bestJourney || 0;
+  JOURNEY.recordBeaten = false;
+  JOURNEY.rankSaved = false;
+  JOURNEY.bossWon = false;
+  JOURNEY.totals = { rings: 0, coins: 0, brains: 0, stars: 0, foes: 0, time: 0 };
+}
+/* Pontuação da jornada em tempo real: mundos já somados + mundo atual */
+function journeyTotal() { return JOURNEY.total + (G.counted ? 0 : (G.score || 0)); }
+function isLastWorld() { return worldIdx >= WORLDS.length - 1; }
+function nextWorldLabel() {
+  return worldIdx === WORLDS.length - 2 ? "👑 Fase do Chefão ▶" : "Próximo mundo ▶";
+}
+
+/* Barra fantasma em tempo real: pontos da jornada (preenchimento)
+   contra o ritmo do recorde da jornada (👻), ao longo dos 8 mundos */
+function ghostTarget() {
+  return JOURNEY.prevBest > 0 ? JOURNEY.prevBest
+    : WORLDS.reduce((s, w, i) => s + medalTargets(i)[0], 0); // meta bronze da 1ª jornada
+}
 function updateGhost() {
   const target = ghostTarget();
-  const fill = clamp(G.score / target, 0, 1) * 100;
-  const pace = level ? clamp(P.x / level.length, 0, 1) * 100 : 0;
+  const total = journeyTotal();
+  const fill = clamp(total / target, 0, 1) * 100;
+  const worldPace = level ? clamp(P.x / level.length, 0, 1) : 0;
+  const pace = clamp((worldIdx + worldPace) / WORLDS.length, 0, 1) * 100;
   $("ghostFill").style.width = fill.toFixed(1) + "%";
   $("ghostMark").style.left = pace.toFixed(1) + "%";
-  $("ghostBar").classList.toggle("beaten", !!G.recordBeaten);
-  const label = G.recordBeaten
-    ? "🏆 NOVO RECORDE! " + fmtPts(G.score) + " pontos — continua, João!"
-    : G.prevBest > 0
-      ? "🏆 Recorde " + fmtPts(G.prevBest) + " · faltam " + fmtPts(Math.max(0, G.prevBest - G.score + 1)) + " pts " +
+  $("ghostBar").classList.toggle("beaten", !!JOURNEY.recordBeaten);
+  const label = JOURNEY.recordBeaten
+    ? "🏆 NOVO RECORDE DA JORNADA! " + fmtPts(total) + " pontos — continua, João!"
+    : JOURNEY.prevBest > 0
+      ? "🏆 Recorde da jornada " + fmtPts(JOURNEY.prevBest) + " · faltam " +
+        fmtPts(Math.max(0, JOURNEY.prevBest - total + 1)) + " pts " +
         (fill >= pace ? "· 👻 vais à frente do fantasma!" : "· 👻 o fantasma vai à frente!")
-      : "🎯 Primeira corrida aqui! Meta bronze 🥉 " + fmtPts(target) + " pts";
+      : "🎯 Primeira jornada! Meta 🥉 " + fmtPts(target) + " pts nos 8 mundos · vais com " + fmtPts(total);
   setText("ghostLabel", label);
 }
 function checkRecordCrossing() {
-  if (state !== "playing" || G.recordBeaten || G.prevBest <= 0) return;
-  if (G.score > G.prevBest) {
+  if (state !== "playing") return;
+  /* Recorde do mundo atual, avisado na hora */
+  if (!G.worldRecordToast && G.prevBest > 0 && G.score > G.prevBest) {
+    G.worldRecordToast = true;
+    toast("🏅 Recorde de " + WORLDS[worldIdx].short + " batido! " + fmtPts(G.score) + " pts neste mundo!", 2400);
+    AudioFX.star();
+  }
+  /* Recorde da jornada inteira: a grande comemoração */
+  if (JOURNEY.recordBeaten || JOURNEY.prevBest <= 0) return;
+  if (journeyTotal() > JOURNEY.prevBest) {
+    JOURNEY.recordBeaten = true;
     G.recordBeaten = true;
-    toast("🏆 NOVO RECORDE, JOÃO! " + fmtPts(G.score) + " pontos!", 3000);
+    toast("🏆 NOVO RECORDE DA JORNADA, JOÃO! " + fmtPts(journeyTotal()) + " pontos!", 3000);
     AudioFX.win();
     for (let i = 0; i < 3; i++)
       setTimeout(() => burst(P.x + (i - 1) * 160, P.y - 240, ["#ffd21f", "#ff5da2", "#37e08b", "#29b6ff", "#fff"], 44, 380, 1.2, 8), i * 200);
@@ -2192,51 +2273,73 @@ function checkRecordCrossing() {
   }
 }
 
-/* Fim da partida: salva recorde/medalha e monta o resumo */
-function endRun(finished) {
+/* Fim de um mundo: salva recorde/medalha do mundo, soma os pontos
+   na jornada e guarda o resultado. A jornada segue pro próximo. */
+function endWorld(finished, stars) {
   const prevBest = G.prevBest, score = G.score;
   const isRecord = score > prevBest && score > 0;
-  const nearMiss = !isRecord && prevBest > 0 && prevBest - score <= Math.max(400, prevBest * 0.15);
   const medalBefore = SAVE.medals[worldIdx] || 0;
   const medalNow = Math.max(medalBefore, medalFor(score, worldIdx));
   const goldNew = medalNow === 3 && medalBefore < 3;
   if (isRecord) SAVE.best[worldIdx] = score;
-  if (score > SAVE.bestAll) SAVE.bestAll = score;
   SAVE.medals[worldIdx] = medalNow;
   if (finished) missionEvent("finish");
   persistSave();
-  G.endInfo = { prevBest, score, isRecord, nearMiss, medalNow, medalBefore, goldNew,
+  if (!G.counted) {
+    G.counted = true;
+    JOURNEY.total += score;
+    JOURNEY.results[worldIdx] = { score, stars: stars || 0, medal: medalNow, finished };
+    JOURNEY.totals.rings += G.rings;
+    JOURNEY.totals.coins += G.coins;
+    JOURNEY.totals.brains += G.brainsRight;
+    JOURNEY.totals.stars += G.starsGot;
+    JOURNEY.totals.foes += G.foesDown;
+    JOURNEY.totals.time += G.time;
+  }
+  G.endInfo = { prevBest, score, isRecord, medalNow, medalBefore, goldNew,
                 firstRecord: isRecord && prevBest === 0, finished };
   return G.endInfo;
 }
+/* Trilha da jornada: os 8 mundos, com pontos dos já passados */
+function renderJourneyStrip(elId) {
+  $(elId).innerHTML = WORLDS.map((w, i) => {
+    const r = JOURNEY.results[i];
+    const cls = r ? "done" : i === worldIdx ? "now" : "";
+    const ico = r ? (r.medal ? MEDAL_EMOJI[r.medal] : r.finished ? "🏁" : "💪")
+                  : w.boss ? "👑" : "●";
+    const sub = r ? fmtPts(r.score) + " pts" : i === worldIdx ? "agora!" : "a seguir";
+    return '<div class="j-dot ' + cls + '"><span class="j-ico" style="color:' + w.dot + '">' + ico + "</span>" +
+      (i + 1) + " · " + w.short.replace("👑 ", "") + "<small>" + sub + "</small></div>";
+  }).join("");
+}
+/* Cartão entre mundos: celebra, mostra a jornada andando e empurra
+   pro próximo mundo — sem ranking e sem repetir a fase */
 function fillEndCard(prefix) {
   const info = G.endInfo; if (!info) return;
-  const banner = $(prefix + "Record");
-  if (info.isRecord) {
-    banner.innerHTML = '<div class="record-banner new">🏆 ' +
-      (info.firstRecord ? "TEU PRIMEIRO RECORDE" : "NOVO RECORDE") + ", JOÃO! " + fmtPts(info.score) + " pontos! 🎉</div>";
-  } else if (info.nearMiss) {
-    banner.innerHTML = '<div class="record-banner near">😱 QUASE LÁ! Faltaram só ' +
-      fmtPts(info.prevBest - info.score + 1) + " pontos pro recorde de " + fmtPts(info.prevBest) + "!</div>";
-  } else {
-    banner.innerHTML = '<div class="record-banner info">🏆 Recorde deste mundo: ' + fmtPts(SAVE.best[worldIdx]) +
-      " pontos · tu fizeste " + fmtPts(info.score) + "</div>";
-  }
-  const t = medalTargets(worldIdx);
+  const left = WORLDS.length - worldIdx - 1;
+  $(prefix + "Record").innerHTML =
+    '<div class="record-banner ' + (JOURNEY.recordBeaten ? "new" : "info") + '">🗺️ Jornada: ' +
+    fmtPts(JOURNEY.total) + " pontos" +
+    (JOURNEY.recordBeaten ? " · 🏆 NOVO RECORDE!" :
+      JOURNEY.prevBest > 0 ? " · recorde " + fmtPts(JOURNEY.prevBest) : "") +
+    (left > 0 ? " · faltam " + left + (left === 1 ? " mundo!" : " mundos!") : "") + "</div>";
+  renderJourneyStrip(prefix + "Strip");
   let extra = "";
+  if (info.isRecord)
+    extra += "🏅 " + (info.firstRecord ? "Primeiro recorde" : "Novo recorde") + " em " +
+      WORLDS[worldIdx].short + ": " + fmtPts(info.score) + " pts! ";
+  else if (SAVE.best[worldIdx] > 0)
+    extra += "🏅 Recorde de " + WORLDS[worldIdx].short + ": " + fmtPts(SAVE.best[worldIdx]) + " pts. ";
   if (info.medalNow > info.medalBefore)
-    extra += "🏅 Medalha nova: " + MEDAL_EMOJI[info.medalNow] + " " + MEDAL_NAME[info.medalNow] + " em " + WORLDS[worldIdx].short + "! ";
+    extra += "Medalha nova: " + MEDAL_EMOJI[info.medalNow] + " " + MEDAL_NAME[info.medalNow] + "! ";
   else if (info.medalNow > 0)
     extra += MEDAL_EMOJI[info.medalNow] + " Medalha de " + MEDAL_NAME[info.medalNow].toLowerCase() + " neste mundo. ";
-  if (info.medalNow < 3)
-    extra += "Próxima medalha " + MEDAL_EMOJI[info.medalNow + 1] + " com " + fmtPts(t[info.medalNow]) + " pts. ";
+  if (!isLastWorld())
+    extra += "<br>✨ A seguir: <strong>" + WORLDS[worldIdx + 1].name + "</strong> — desafio novo te esperando!";
   if (G.missionsDoneRun.length)
     extra += "<br>🎯 Missões completas: " + G.missionsDoneRun.join(" · ") + " ⭐";
   if (G.maxCombo >= 8) extra += "<br>🔥 Maior combo: " + G.maxCombo + " (×" + (G.maxCombo >= 30 ? 5 : G.maxCombo >= 18 ? 3 : 2) + ")";
   $(prefix + "Extra").innerHTML = extra;
-  $(prefix + "RankEntry").style.display = G.rankSaved ? "none" : "flex";
-  $(prefix + "Name").value = SAVE.lastName || "João";
-  renderRankList(prefix + "RankList", -1);
 }
 function renderRankList(elId, highlightIdx) {
   const el = $(elId);
@@ -2247,29 +2350,93 @@ function renderRankList(elId, highlightIdx) {
     escapeHtml(r.name) + ' <small>(' + escapeHtml(r.world) + ')</small></span><span>' + fmtPts(r.score) + "</span></div>").join("");
 }
 function escapeHtml(t) { return String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-function saveToRanking(prefix) {
-  if (G.rankSaved || G.score <= 0) return;
-  const name = ($(prefix + "Name").value || "João").trim().slice(0, 12) || "João";
+/* Ranking da família: só no fim da jornada, com a pontuação final */
+function saveToRanking() {
+  if (JOURNEY.rankSaved || JOURNEY.total <= 0) return;
+  const name = ($("finalName").value || "João").trim().slice(0, 12) || "João";
   SAVE.lastName = name;
-  const entry = { name, score: G.score, world: WORLDS[worldIdx].short, date: todayKey() };
+  const entry = { name, score: JOURNEY.total,
+                  world: JOURNEY.bossWon ? "Jornada 👑" : "Jornada completa", date: todayKey() };
   SAVE.ranking.push(entry);
   SAVE.ranking.sort((a, b) => b.score - a.score);
   SAVE.ranking = SAVE.ranking.slice(0, 8);
   persistSave();
-  G.rankSaved = true;
-  $(prefix + "RankEntry").style.display = "none";
-  renderRankList(prefix + "RankList", SAVE.ranking.indexOf(entry));
+  JOURNEY.rankSaved = true;
+  $("finalRankEntry").style.display = "none";
+  renderRankList("finalRankList", SAVE.ranking.indexOf(entry));
   AudioFX.star();
   toast("🏆 " + name + " entrou no ranking da família!", 2200);
 }
 
+/* Tela final da jornada: pontuação final, mundo a mundo, ranking
+   e o botão de jogar tudo de novo */
+function showFinal() {
+  state = "finished";
+  const total = JOURNEY.total, prevBest = JOURNEY.prevBest;
+  const isRecord = total > prevBest && total > 0;
+  const nearMiss = !isRecord && prevBest > 0 && prevBest - total <= Math.max(800, prevBest * 0.15);
+  if (isRecord) SAVE.bestJourney = total;
+  if (total > SAVE.bestAll) SAVE.bestAll = total;
+  persistSave();
+  const starsTotal = JOURNEY.results.reduce((s, r) => s + (r ? r.stars : 0), 0);
+  const bigStars = JOURNEY.bossWon || starsTotal >= 18 ? 3 : starsTotal >= 12 ? 2 : 1;
+  $("finalTitle").textContent = JOURNEY.bossWon
+    ? "👑 CHEFÃO DERROTADO, JOÃO!" : "🏁 FIM DA JORNADA, JOÃO!";
+  $("finalStars").innerHTML = [1, 2, 3].map(i =>
+    '<span class="' + (i <= bigStars ? "on" : "") + '">★</span>').join("");
+  $("finalMsg").textContent = JOURNEY.bossWon
+    ? "Tu passaste os 8 mundos, derrotaste o Rei Espinho e salvaste todos os mundos! 🎉👑"
+    : "Tu conheceste os 8 mundos e lutaste até o fim, João! O Rei Espinho que se cuide na próxima jornada! 💪";
+  $("finalTotal").textContent = fmtPts(total);
+  $("finalRecord").innerHTML = isRecord
+    ? '<div class="record-banner new">🏆 ' + (prevBest === 0 ? "TEU PRIMEIRO RECORDE DA JORNADA" : "NOVO RECORDE DA JORNADA") +
+      ", JOÃO! " + fmtPts(total) + " pontos! 🎉</div>"
+    : nearMiss
+      ? '<div class="record-banner near">😱 QUASE LÁ! Faltaram só ' + fmtPts(prevBest - total + 1) +
+        " pontos pro recorde da jornada de " + fmtPts(prevBest) + "!</div>"
+      : '<div class="record-banner info">🏆 Recorde da jornada: ' + fmtPts(SAVE.bestJourney) +
+        " pontos · tu fizeste " + fmtPts(total) + "</div>";
+  $("finalResults").innerHTML = WORLDS.map((w, i) => {
+    const r = JOURNEY.results[i];
+    return '<div class="row"><span>' + (r && r.medal ? MEDAL_EMOJI[r.medal] + " " : "") +
+      (i + 1) + " · " + w.short +
+      (r && !r.finished ? ' <small>(quase! 💪)</small>' : "") +
+      "</span><span>" + fmtPts(r ? r.score : 0) + "</span></div>";
+  }).join("");
+  const t = JOURNEY.totals;
+  const timeStr = Math.floor(t.time / 60) + ":" + String(Math.floor(t.time % 60)).padStart(2, "0");
+  $("finalStats").innerHTML =
+    '<div class="stat"><small>TEMPO</small>' + timeStr + '</div>' +
+    '<div class="stat"><small>ANÉIS</small>◎ ' + t.rings + '</div>' +
+    '<div class="stat"><small>MOEDAS</small>● ' + t.coins + '</div>' +
+    '<div class="stat"><small>INIMIGOS</small>💥 ' + t.foes + '</div>' +
+    '<div class="stat"><small>SEGREDOS</small>★ ' + t.stars + '/24</div>' +
+    '<div class="stat"><small>PERGUNTAS</small>⭐ ' + t.brains + '</div>' +
+    '<div class="stat"><small>ESTRELAS</small>★ ' + starsTotal + '/24</div>';
+  $("finalExtra").innerHTML = G.missionsDoneRun.length
+    ? "🎯 Missões completas: " + G.missionsDoneRun.join(" · ") + " ⭐" : "";
+  $("finalRankEntry").style.display = JOURNEY.rankSaved ? "none" : "flex";
+  $("finalName").value = SAVE.lastName || "João";
+  renderRankList("finalRankList", -1);
+  refreshMenuMeta();
+  updateBossBar();
+  AudioFX.win();
+  const voices = [[JOURNEY.bossWon ? "vitoria" : "derrota",
+    JOURNEY.bossWon ? "Parabéns, João! Tu venceste a corrida!" : "Boa corrida, João!"]];
+  if (isRecord && !JOURNEY.recordBeaten) voices.push(["recorde", "Novo recorde, João! Tu és incrível!"]);
+  else if (nearMiss) voices.push(["quase", "Quase lá, João! Faltou bem pouquinho pro recorde!"]);
+  queueVoice(voices);
+  for (let i = 0; i < 6; i++)
+    setTimeout(() => burst(P.x - 260 + Math.random() * 620, P.y - 260 - Math.random() * 180,
+      ["#ffd21f", "#ff5da2", "#37e08b", "#29b6ff", "#c084fc", "#fff"], 50, 400, 1.3, 8), i * 220);
+  setTimeout(() => { if (state === "finished") showOverlay("final"); }, 650);
+}
+
 /* Menu: recorde, estrelas e quadro de conquistas */
 function refreshMenuMeta() {
-  const best = SAVE.best[worldIdx] || 0;
-  const medal = SAVE.medals[worldIdx] || 0;
-  $("menuRecord").textContent = "🏆 " + WORLDS[worldIdx].short + ": " +
-    (best > 0 ? fmtPts(best) + " pts " + MEDAL_EMOJI[medal] : "sem recorde ainda!") +
-    (SAVE.bestAll > 0 ? "  ·  Geral: " + fmtPts(SAVE.bestAll) : "");
+  $("menuRecord").textContent = SAVE.bestJourney > 0
+    ? "🏆 Recorde da jornada: " + fmtPts(SAVE.bestJourney) + " pts"
+    : "🏆 Jornada: sem recorde ainda — passa os 8 mundos!";
   const doneToday = todaysMissions().filter(m => m.done).length;
   $("menuStars").textContent = "⭐ " + SAVE.missionStars + " estrelas · 🎯 hoje " + doneToday + "/3";
 }
@@ -2291,17 +2458,18 @@ function renderMeta() {
       '<div class="row"><span>' + (medals[i] || (i + 1) + "º") + " " + escapeHtml(r.name) +
       ' <small>(' + escapeHtml(r.world) + ')</small></span><span>' + fmtPts(r.score) + "</span></div>").join("");
   } else {
-    $("metaRankList").innerHTML = '<p class="meta-empty">Ainda ninguém entrou… termina uma corrida e sê o primeiro, João! 🏁</p>';
+    $("metaRankList").innerHTML = '<p class="meta-empty">Ainda ninguém entrou… termina a jornada pelos 8 mundos e sê o primeiro, João! 🏁</p>';
   }
 }
 
 /* ---------------- Fluxo do jogo ---------------- */
 function showOverlay(id) {
-  ["menu", "countdown", "math", "secret", "pause", "finish", "gameover", "meta"].forEach(o =>
+  ["menu", "countdown", "math", "secret", "pause", "finish", "gameover", "final", "meta"].forEach(o =>
     $(o).classList.toggle("show", o === id));
 }
 function toMenu() {
   state = "menu";
+  JOURNEY.active = false;
   document.body.classList.remove("in-game");
   document.body.classList.remove("boss-world");
   stopVoice();
@@ -2314,7 +2482,21 @@ function toMenu() {
   showOverlay("menu");
 }
 let countStart = 0, lastCount = -1;
-function startRace() {
+/* Começa a jornada do zero, no Mundo 1 — sempre pelos 8 mundos */
+function startJourney() {
+  resetJourney();
+  worldIdx = 0;
+  buildMenu();
+  startWorld();
+}
+/* Avança pro próximo mundo da jornada (nunca repete a fase) */
+function advanceWorld() {
+  if (isLastWorld()) return;
+  worldIdx++;
+  buildMenu();
+  startWorld();
+}
+function startWorld() {
   AudioFX.init();
   level = buildLevel(worldIdx);
   resetPlayer(); resetRun();
@@ -2335,14 +2517,17 @@ function startRace() {
   camX = 0; camY = 0; particles = []; floaters = [];
   G.prevBest = SAVE.best[worldIdx] || 0;
   todaysMissions();
-  if (G.prevBest > 0) setTimeout(() => { if (state === "playing") toast("🏆 Recorde a bater: " + fmtPts(G.prevBest) + " pontos. Segue o fantasma 👻!", 2600); }, 4200);
+  if (worldIdx === 0 && JOURNEY.prevBest > 0)
+    setTimeout(() => { if (state === "playing") toast("🏆 Recorde da jornada a bater: " + fmtPts(JOURNEY.prevBest) + " pontos. Segue o fantasma 👻!", 2800); }, 4200);
+  else if (worldIdx > 0)
+    setTimeout(() => { if (state === "playing") toast("🗺️ Mundo " + (worldIdx + 1) + " de 8 · Jornada: " + fmtPts(JOURNEY.total) + " pontos!", 2400); }, 4200);
   document.body.classList.add("in-game");
   state = "countdown";
   countStart = performance.now(); lastCount = -1;
-  $("versus").textContent = isBossWorld()
+  $("versus").textContent = "MUNDO " + (worldIdx + 1) + "/8 · " + (isBossWorld()
     ? "JOÃO  ⚔  👑 REI ESPINHO  ·  " + WORLDS[worldIdx].name
     : (HEROES[heroIdx].id === "joao" ? "JOÃO" : "JOÃO (" + HEROES[heroIdx].name + ")") +
-      "  ⚔  " + rival.name + "  ·  " + WORLDS[worldIdx].name;
+      "  ⚔  " + rival.name + "  ·  " + WORLDS[worldIdx].name);
   updateBossBar();
   if (isBossWorld()) setTimeout(() => { if (state === "playing" || state === "countdown") { AudioFX.roar(); toast("👑 Pula na estrela da barriga dele quando ele descer!", 2600); } }, 9000);
   showOverlay("countdown");
@@ -2359,15 +2544,14 @@ function finishRace() {
   if (collectPct >= 0.42 || G.brainsRight >= 2) stars++;
   if (won || collectPct >= 0.65) stars++;
   stars = clamp(stars, 1, 3);
-  $("finishTitle").textContent = isBossWorld() && B.defeated ? "👑 CHEFÃO DERROTADO, JOÃO!"
-    : won ? "🏆 CAMPEÃO, JOÃO!" : "🏁 Boa corrida, João!";
+  $("finishTitle").textContent = won
+    ? "🏆 Mundo " + (worldIdx + 1) + " vencido, João!"
+    : "🏁 Mundo " + (worldIdx + 1) + " passado, João!";
   $("finishStars").innerHTML = [1, 2, 3].map(i =>
     '<span class="' + (i <= stars ? "on" : "") + '">★</span>').join("");
-  $("finishMsg").textContent = isBossWorld() && B.defeated
-    ? "Tu derrotaste o Rei Espinho e salvaste todos os mundos! 🎉👑"
-    : won
-      ? "Tu venceste o " + rival.name + " e cruzaste a meta em 1º lugar! 🎉"
-      : "O " + rival.name + " chegou um pouquinho antes — na próxima tu pegas ele! 💨";
+  $("finishMsg").textContent = won
+    ? "Tu venceste o " + rival.name + " em " + WORLDS[worldIdx].name + " e cruzaste a meta em 1º lugar! 🎉"
+    : "O " + rival.name + " chegou um pouquinho antes em " + WORLDS[worldIdx].name + " — mas a jornada continua! 💨";
   const t = G.time;
   const timeStr = Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
   $("finishStats").innerHTML =
@@ -2377,10 +2561,11 @@ function finishRace() {
     '<div class="stat"><small>SEGREDOS</small>★ ' + G.starsGot + '/3</div>' +
     '<div class="stat"><small>PERGUNTAS</small>⭐ ' + G.brainsRight + '/2</div>' +
     (G.secretActive ? '<div class="stat"><small>SECRETA</small>🌈 LUMI</div>' : "") +
-    '<div class="stat"><small>PONTOS</small>' + G.score + '</div>';
-  $("btnNext").textContent = worldIdx < WORLDS.length - 2 ? "Próximo mundo ▶"
-    : worldIdx === WORLDS.length - 2 ? "👑 Fase do Chefão ▶" : "Jogar o Chefão de novo ▶";
-  const info = endRun(true);
+    '<div class="stat"><small>NESTE MUNDO</small>+' + fmtPts(G.score) + '</div>';
+  $("btnNext").textContent = nextWorldLabel();
+  const info = endWorld(true, stars);
+  if (isBossWorld()) JOURNEY.bossWon = B.defeated;
+  if (isLastWorld()) { showFinal(); return; }
   fillEndCard("finish");
   refreshMenuMeta();
   updateBossBar();
@@ -2388,8 +2573,6 @@ function finishRace() {
   const voices = [[won ? "vitoria" : "derrota",
     won ? "Parabéns, João! Tu venceste a corrida!" : "Boa corrida, João!"]];
   if (info.goldNew) voices.push(["ouro", "Medalha de ouro, João! Tu és um campeão!"]);
-  else if (info.isRecord && !G.recordBeaten) voices.push(["recorde", "Novo recorde, João! Tu és incrível!"]);
-  else if (info.nearMiss) voices.push(["quase", "Quase lá, João! Faltou bem pouquinho pro recorde!"]);
   queueVoice(voices);
   for (let i = 0; i < 5; i++)
     setTimeout(() => burst(P.x - 200 + Math.random() * 500, P.y - 260 - Math.random() * 160,
@@ -2399,17 +2582,17 @@ function finishRace() {
 function gameOver() {
   state = "gameover";
   P.dead = true;
-  $("overMsg").textContent = isBossWorld()
-    ? "O Rei Espinho é forte, João! Pula na estrela da barriga dele quando ele descer. Tu consegues! 💪"
-    : "Os heróis acreditam em ti. Tenta outra vez — tu consegues!";
-  const info = endRun(false);
+  const info = endWorld(false, 0);
+  if (isLastWorld()) { JOURNEY.bossWon = false; showFinal(); return; }
+  $("overTitle").textContent = "💪 Quase, João!";
+  $("overMsg").textContent = "Os corações acabaram em " + WORLDS[worldIdx].name +
+    ", mas os teus " + fmtPts(G.score) + " pontos ficam guardados e a jornada continua pro próximo mundo! 🗺️";
+  $("btnRetry").textContent = nextWorldLabel();
   fillEndCard("over");
   refreshMenuMeta();
   AudioFX.lose();
   const voices = [["derrota", "Quase, João! Tenta outra vez!"]];
   if (info.goldNew) voices.push(["ouro", "Medalha de ouro, João! Tu és um campeão!"]);
-  else if (info.isRecord && !G.recordBeaten) voices.push(["recorde", "Novo recorde, João! Tu és incrível!"]);
-  else if (info.nearMiss) voices.push(["quase", "Quase lá, João! Faltou bem pouquinho pro recorde!"]);
   queueVoice(voices);
   setTimeout(() => { if (state === "gameover") showOverlay("gameover"); }, 550);
 }
@@ -5088,13 +5271,15 @@ function buildMenu() {
     b.className = "world-pill" + (w.boss ? " boss" : "") + (i === worldIdx ? " selected" : "");
     b.innerHTML = '<span class="dot" style="background:' + w.dot + '"></span>' + (i + 1) + " · " + w.short +
       ((SAVE.medals[i] || 0) ? " " + MEDAL_EMOJI[SAVE.medals[i]] : "");
-    b.setAttribute("aria-label", "Mundo " + (i + 1) + ": " + w.name);
+    b.setAttribute("aria-label", "Mundo " + (i + 1) + " da jornada: " + w.name);
     b.addEventListener("click", () => {
       AudioFX.init();
       worldIdx = i;
       [...worldsEl.children].forEach((el, j) => el.classList.toggle("selected", j === i));
       level = buildLevel(worldIdx);
-      refreshMenuMeta();
+      const best = SAVE.best[i] || 0, medal = SAVE.medals[i] || 0;
+      toast("🗺️ Mundo " + (i + 1) + "/8 · " + w.name +
+        (best > 0 ? " · recorde " + fmtPts(best) + " pts " + MEDAL_EMOJI[medal] : " · ainda por conhecer!"), 2400);
       AudioFX.tone(620 + i * 140, 0.2, "triangle", 0.12);
     });
     worldsEl.appendChild(b);
@@ -5114,17 +5299,12 @@ bindHold($("btnJump"), pressJump, releaseJump);
 bindHold($("btnSlide"), pressSlide, releaseSlide);
 $("btnPower").addEventListener("pointerdown", e => { e.preventDefault(); pressPower(); });
 
-$("btnPlay").addEventListener("click", startRace);
+$("btnPlay").addEventListener("click", startJourney);
 $("btnPause").addEventListener("click", () => { AudioFX.init(); pauseGame(); });
 $("btnResume").addEventListener("click", resumeGame);
-$("btnRestart").addEventListener("click", startRace);
-$("btnRetry").addEventListener("click", startRace);
-$("btnAgain").addEventListener("click", startRace);
-$("btnNext").addEventListener("click", () => {
-  worldIdx = worldIdx < WORLDS.length - 1 ? worldIdx + 1 : WORLDS.length - 1;
-  buildMenu();
-  startRace();
-});
+$("btnRetry").addEventListener("click", advanceWorld);
+$("btnNext").addEventListener("click", advanceWorld);
+$("btnPlayAll").addEventListener("click", startJourney);
 $("secretHint").addEventListener("click", () => {
   AudioFX.init();
   AudioFX.star();
@@ -5141,14 +5321,14 @@ $("btnSpeak").addEventListener("click", () => { AudioFX.init(); playVoiceLine(cu
 $("btnMenuPause").addEventListener("click", toMenu);
 $("btnMenuFinish").addEventListener("click", toMenu);
 $("btnMenuOver").addEventListener("click", toMenu);
+$("btnMenuFinal").addEventListener("click", toMenu);
 $("btnMeta").addEventListener("click", () => { AudioFX.init(); AudioFX.star(); renderMeta(); showOverlay("meta"); });
 $("btnMetaClose").addEventListener("click", () => { showOverlay("menu"); refreshMenuMeta(); });
-$("btnSaveRankFinish").addEventListener("click", () => saveToRanking("finish"));
-$("btnSaveRankOver").addEventListener("click", () => saveToRanking("over"));
-["finishName", "overName"].forEach(id => $(id).addEventListener("keydown", e => {
+$("btnSaveRankFinal").addEventListener("click", saveToRanking);
+$("finalName").addEventListener("keydown", e => {
   e.stopPropagation();
-  if (e.key === "Enter") saveToRanking(id === "finishName" ? "finish" : "over");
-}));
+  if (e.key === "Enter") saveToRanking();
+});
 function syncAudioBtns() {
   const tr = TRACKS[AudioFX.trackIdx];
   $("trackName").textContent = tr.emoji + " " + tr.name;
@@ -5234,10 +5414,10 @@ window.addEventListener("keydown", e => {
   if (e.repeat) return;
   AudioFX.init();
   if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") {
-    if (state === "menu") startRace(); else pressJump();
+    if (state === "menu") startJourney(); else pressJump();
   } else if (e.code === "ArrowDown" || e.code === "KeyS") pressSlide();
   else if (e.code === "KeyX" || e.code === "Enter" || e.code === "ShiftLeft") {
-    if (state === "menu") startRace(); else pressPower();
+    if (state === "menu") startJourney(); else pressPower();
   } else if (e.code === "KeyL") {
     if (state === "playing" && !G.secretActive && P.x > level.length * 0.3) activateSecret();
   } else if (e.code === "KeyM") {
@@ -5274,7 +5454,7 @@ window.JOAO_TURBO = {
   get world() { return WORLDS[worldIdx].name; },
   get progress() { return level ? Math.round(P.x / level.length * 100) : 0; },
   get score() { return G.score; },
-  start: startRace,
+  start: startJourney,
   get voices() { return Object.keys(VOICES); },
   get track() { return TRACKS[AudioFX.trackIdx].name; },
   get tracks() { return TRACKS.map(t => t.name); },
@@ -5290,6 +5470,10 @@ window.JOAO_TURBO = {
   get missions() { return todaysMissions().map(m => m.text + " " + m.progress + "/" + m.goal + (m.done ? " ✅" : "")); },
   get missionStars() { return SAVE.missionStars; },
   get ranking() { return SAVE.ranking.map(r => r.name + " " + r.score); },
+  get journeyTotal() { return journeyTotal(); },
+  get journeyWorld() { return worldIdx + 1; },
+  get journeyResults() { return JOURNEY.results.map(r => r ? r.score : null); },
+  get bestJourney() { return SAVE.bestJourney; },
   get combo() { return G.combo; },
   get multiplier() { return multiplier(); },
 };
