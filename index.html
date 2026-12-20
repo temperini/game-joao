@@ -108,6 +108,19 @@
   }
   #btnFullscreen svg { width: 56%; height: 56%; display: block; }
   #btnFullscreen:active { transform: scale(.92); filter: brightness(1.25); }
+  #bossBar {
+    position: absolute; top: 6.3cqw; left: 50%; transform: translateX(-50%); z-index: 21;
+    display: none; align-items: center; gap: 1cqw; white-space: nowrap;
+    font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 2.1cqw; color: #fff;
+    background: linear-gradient(180deg, rgba(90,10,40,.82), rgba(40,4,30,.82));
+    border: 3px solid #ffd21f; border-radius: 999px; padding: .35cqw 1.8cqw;
+    box-shadow: 0 10px 28px rgba(0,0,0,.45), 0 0 26px rgba(225,29,72,.65);
+    text-shadow: 0 2px 0 rgba(0,0,0,.5);
+  }
+  body.boss-world #bossBar.on { display: flex; }
+  body.boss-world #toast { top: 10.6cqw; }
+  #bossHearts { color: #ff5d7e; letter-spacing: .18cqw; }
+  #bossHearts .off { color: rgba(255,255,255,.3); }
   #combo {
     position: absolute; top: 6.4cqw; right: 2cqw; z-index: 20; display: none;
     font-family: "Baloo 2", sans-serif; font-size: 2.5cqw; font-weight: 800; color: #ffe66d;
@@ -216,21 +229,35 @@
     from { box-shadow: 0 0 0 .35cqw #ff8a00, 0 0 24px rgba(255,210,31,.75), 0 18px 34px rgba(10,0,60,.45); }
     to { box-shadow: 0 0 0 .35cqw #ff8a00, 0 0 46px rgba(255,210,31,1), 0 18px 34px rgba(10,0,60,.45); }
   }
+  #secretHint {
+    position: absolute; top: 1.7cqw; left: 2cqw; z-index: 5;
+    font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.45cqw; color: #fff;
+    background: rgba(60,16,110,.62); border: 2px dashed #ffd21f; border-radius: 999px;
+    padding: .45cqw 1.3cqw; backdrop-filter: blur(6px);
+    box-shadow: 0 8px 22px rgba(0,0,0,.35), 0 0 20px rgba(255,210,31,.45);
+    animation: secretWiggle 1.6s ease-in-out infinite;
+  }
+  @keyframes secretWiggle { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) scale(1.05); } }
   #menuBottom {
     margin-top: auto; width: 100%;
-    display: flex; align-items: center; justify-content: space-between; gap: 2cqw;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 2cqw;
   }
-  #worlds { display: flex; gap: .8cqw; }
+  #worlds { display: grid; grid-template-columns: repeat(4, auto); gap: .6cqw; justify-content: start; }
   .world-pill {
-    display: flex; align-items: center; gap: .55cqw; flex: none; white-space: nowrap;
-    font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.5cqw; color: #fff;
+    display: flex; align-items: center; gap: .5cqw; flex: none; white-space: nowrap;
+    font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.42cqw; color: #fff;
     background: rgba(16,10,60,.6); border: 2px solid rgba(255,255,255,.55);
-    padding: .55cqw 1.05cqw; border-radius: 999px; backdrop-filter: blur(6px);
+    padding: .42cqw .95cqw; border-radius: 999px; backdrop-filter: blur(6px);
   }
+  .world-pill.boss {
+    background: linear-gradient(180deg, rgba(150,16,52,.85), rgba(80,6,40,.85));
+    border-color: #ffd21f; box-shadow: 0 0 18px rgba(225,29,72,.75);
+  }
+  #menuRight { display: flex; flex-direction: column; align-items: flex-end; gap: .8cqw; flex: none; }
   .world-pill .dot { width: 1.5cqw; height: 1.5cqw; border-radius: 50%; border: 2px solid #fff; }
   .world-pill.selected { background: #fff; color: #3b1470; border-color: #ffd21f; box-shadow: 0 0 22px rgba(255,210,31,.8); }
   #howto {
-    font-weight: 900; font-size: 1.32cqw; color: #fff; text-align: center; white-space: nowrap; flex: none;
+    font-weight: 900; font-size: 1.26cqw; color: #fff; text-align: center; white-space: nowrap; flex: none;
     text-shadow: 0 2px 8px rgba(0,0,0,.7); background: rgba(16,10,60,.45);
     padding: .5cqw 1.4cqw; border-radius: 999px; border: 2px solid rgba(255,255,255,.35);
   }
@@ -297,16 +324,30 @@
   .btn-pink { background: linear-gradient(180deg, #fb7185, #e11d48); }
   .btn-purple { background: linear-gradient(180deg, #c084fc, #7c3aed); }
 
-  /* Math */
-  #mathCard { width: min(58cqw, 780px); border-color: #c084fc; }
-  #mathQ { font-size: 4.6cqw; color: #4c1d95; }
-  #answers { display: flex; gap: 1.4cqw; justify-content: center; margin-top: 1.6cqw; }
-  .answer {
-    min-width: 13cqw; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 3.2cqw;
-    color: #fff; background: linear-gradient(180deg, #38bdf8, #2563eb);
-    border: .45cqw solid #fff; border-radius: 1.8cqw; padding: .8cqw 1cqw;
-    box-shadow: 0 .7cqw 0 #1e3a8a, 0 16px 32px rgba(0,0,0,.3);
+  /* Perguntinha simples (3 anos): visual enorme, botões gigantes */
+  #mathCard { width: min(62cqw, 820px); border-color: #c084fc; }
+  #mathQ { font-size: 4.1cqw; color: #4c1d95; }
+  #mathVisual { font-size: 5.6cqw; line-height: 1.25; letter-spacing: .35cqw; min-height: 7cqw; margin-top: .4cqw; }
+  #btnSpeak {
+    font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.7cqw; color: #fff;
+    background: linear-gradient(180deg, #c084fc, #7c3aed); border: .35cqw solid #fff;
+    border-radius: 999px; padding: .35cqw 1.8cqw; box-shadow: 0 .5cqw 0 rgba(0,0,0,.3);
   }
+  #btnSpeak:active { transform: translateY(.3cqw); }
+  #answers { display: flex; gap: 1.6cqw; justify-content: center; margin-top: 1.4cqw; }
+  .answer {
+    min-width: 15cqw; min-height: 10.5cqw; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 5cqw;
+    color: #fff; background: linear-gradient(180deg, #38bdf8, #2563eb);
+    border: .5cqw solid #fff; border-radius: 2.2cqw; padding: .6cqw 1cqw;
+    box-shadow: 0 .7cqw 0 #1e3a8a, 0 16px 32px rgba(0,0,0,.3);
+    display: grid; place-items: center; line-height: 1.1;
+  }
+  .answer .opt-emoji { font-size: 6.2cqw; line-height: 1.1; }
+  /* Personagem secreta */
+  #secretCard { border-color: #ff5da2; box-shadow: 0 30px 70px rgba(0,0,0,.5), 0 0 60px rgba(255,93,162,.8); }
+  #secretCard .secret-emoji { font-size: 7.5cqw; line-height: 1.1; animation: secretBounce .55s ease-in-out infinite alternate; }
+  @keyframes secretBounce { from { transform: translateY(0) rotate(-4deg) scale(1); } to { transform: translateY(-1.2cqw) rotate(4deg) scale(1.08); } }
+  #secretCard .powers { font-size: 2.05cqw; line-height: 1.5; color: #7c2d6e; }
   .answer.right { background: linear-gradient(180deg, #4ade80, #16a34a); box-shadow: 0 .7cqw 0 #14532d, 0 0 36px rgba(74,222,128,.95); }
   .answer.wrong { background: linear-gradient(180deg, #fca5a5, #dc2626); opacity: .55; animation: shake .4s; }
   @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-.7cqw); } 75% { transform: translateX(.7cqw); } }
@@ -371,7 +412,7 @@
   #btnFullscreenRotate:active { transform: translateY(4px); box-shadow: 0 2px 0 #14532d, 0 10px 24px rgba(0,0,0,.4); }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-card.selected, #btnPlay, #btnPower.ready, .phone, .orbit-ring, .orbit-coin { animation: none; }
+    .hero-card.selected, #btnPlay, #btnPower.ready, .phone, .orbit-ring, .orbit-coin, #secretHint, #secretCard .secret-emoji { animation: none; }
   }
 </style>
 </head>
@@ -393,6 +434,7 @@
     <button class="hud-btn" id="btnMute" aria-label="Ligar ou desligar o som">🔊</button>
     <button class="hud-btn" id="btnPause" aria-label="Pausar">⏸</button>
   </div>
+  <div id="bossBar" aria-label="Vida do chefão"><span>👑 REI ESPINHO</span><span id="bossHearts"></span></div>
   <div id="combo"></div>
   <div id="toast"></div>
   <button id="btnFullscreen" aria-label="Tela cheia" title="Tela cheia (F)"></button>
@@ -404,14 +446,17 @@
   </div>
 
   <div class="overlay show" id="menu">
+    <button id="secretHint" aria-label="Pista do personagem secreto">⭐ ??? segredo…</button>
     <div class="badge">★ UMA AVENTURA FEITA PARA O JOÃO ★</div>
     <h1 class="title">JOÃO <span class="turbo">TURBO</span></h1>
     <p class="subtitle">A Corrida de <span class="r">Anéis</span> e <span class="c">Moedas</span></p>
     <div id="heroes" role="group" aria-label="Escolhe o teu herói"></div>
     <div id="menuBottom">
       <div id="worlds" role="group" aria-label="Escolhe o mundo"></div>
-      <div id="howto">⬆ Pular 2× = duplo &nbsp;·&nbsp; ⬇ Deslizar &nbsp;·&nbsp; ★ Poder</div>
-      <button id="btnPlay">JOGAR ▶</button>
+      <div id="menuRight">
+        <div id="howto">⬆ Pular 2× = duplo &nbsp;·&nbsp; ⬇ Deslizar &nbsp;·&nbsp; ★ Poder</div>
+        <button id="btnPlay">JOGAR ▶</button>
+      </div>
     </div>
   </div>
 
@@ -422,11 +467,27 @@
 
   <div class="overlay card-wrap" id="math">
     <div class="card" id="mathCard">
-      <h2>🧠 Portal do Cérebro!</h2>
-      <p>Acerta e ganha turbo + escudo, João!</p>
-      <h2 id="mathQ">7 × 8 = ?</h2>
+      <h2>⭐ Perguntinha!</h2>
+      <p>Toca na resposta certa, João!</p>
+      <h2 id="mathQ">Quantos tem?</h2>
+      <div id="mathVisual" aria-hidden="true">⭐ ⭐</div>
+      <button id="btnSpeak" aria-label="Ouvir a pergunta">🔊 Ouvir</button>
       <div id="answers"></div>
       <p id="mathFeed"></p>
+    </div>
+  </div>
+
+  <div class="overlay card-wrap" id="secret">
+    <div class="card" id="secretCard">
+      <div class="secret-emoji">⭐🌈</div>
+      <h2>PERSONAGEM SECRETA!</h2>
+      <p><strong>LUMI, a Estrelinha</strong>, veio correr contigo, João!</p>
+      <p class="powers">🪽 Segura PULAR e ela <strong>voa</strong>!<br>
+      🧲 Os anéis e moedas <strong>voam pra ti</strong>!<br>
+      💥 Ninguém te machuca — e vale <strong>pontos em dobro</strong>!</p>
+      <div class="btn-row">
+        <button class="big-btn btn-pink" id="btnSecretGo">VOAR! ▶</button>
+      </div>
     </div>
   </div>
 
@@ -516,22 +577,46 @@ const HEROES = [
   { id: "luigi",    name: "Luigi",    color: "#22a83a", speed: 1.00, jump: 1.19, trait: "Flutua depois do pulo duplo!", power: "Fantasma Flutuante" },
 ];
 const WORLDS = [
-  { name: "Colina Esmeralda", short: "Colina",    dot: "#37e08b", length: 17500,
+  { name: "Colina Esmeralda", short: "Colina",    dot: "#37e08b", length: 17500, theme: "hill", platType: "grass", starPlat: "cloud",
     sky: ["#29b6ff", "#7fe3ff", "#d8fbff"], sun: "#fff3a0", hillFar: "#5ecb7a", hillNear: "#2fae5f",
     dirt: "#b5651d", dirtDark: "#8a4a12", top: "#37c94e", topDark: "#27a03c", plat: "#37c94e" },
-  { name: "Reino Cogumelo", short: "Cogumelo", dot: "#fb7185", length: 19500,
+  { name: "Reino Cogumelo", short: "Cogumelo", dot: "#fb7185", length: 19500, theme: "mushroom", platType: "grass", starPlat: "cloud", rainbow: true,
     sky: ["#ff9a5a", "#ffc46b", "#fff0c9"], sun: "#fff7cc", hillFar: "#e8798a", hillNear: "#c74b6d",
     dirt: "#a8552f", dirtDark: "#7e3c1e", top: "#f2b04a", topDark: "#d18a26", plat: "#e8793a" },
-  { name: "Céu Arco-Íris", short: "Arco-Íris", dot: "#c084fc", length: 21500,
+  { name: "Céu Arco-Íris", short: "Arco-Íris", dot: "#c084fc", length: 21500, theme: "rainbow", platType: "crystal", starPlat: "crystal", rainbow: true, night: true,
     sky: ["#1b0f4d", "#4c1d95", "#8b3fae"], sun: "#fdf6ff", hillFar: "#5b3a9e", hillNear: "#3d2673",
     dirt: "#4a2f7d", dirtDark: "#35205e", top: "#2dd4bf", topDark: "#14b8a6", plat: "#7c5cd6" },
+  { name: "Praia do Tesouro", short: "Praia", dot: "#29b6ff", length: 20500, theme: "beach", platType: "grass", starPlat: "cloud", rainbow: true,
+    sky: ["#1fb6ff", "#8ff0ff", "#fff3c4"], sun: "#fff3a0", hillFar: "#4fd1c5", hillNear: "#f7d774",
+    dirt: "#e0aa5e", dirtDark: "#c78f3f", top: "#ffe9a8", topDark: "#f2c94c", plat: "#ffb86b" },
+  { name: "Floresta Encantada", short: "Floresta", dot: "#22c55e", length: 22000, theme: "forest", platType: "grass", starPlat: "cloud",
+    sky: ["#2fbfa0", "#a7f3d0", "#fef9c3"], sun: "#fff7cc", hillFar: "#2e8b57", hillNear: "#1f6f43",
+    dirt: "#6b4423", dirtDark: "#4e3018", top: "#2fae5f", topDark: "#1f7a43", plat: "#2fae5f" },
+  { name: "Montanha de Neve", short: "Neve", dot: "#7dd3fc", length: 23000, theme: "snow", platType: "cloud", starPlat: "cloud",
+    sky: ["#7dd3fc", "#bae6fd", "#ffffff"], sun: "#ffffff", hillFar: "#c7e3fb", hillNear: "#eef6ff",
+    dirt: "#7aa7d9", dirtDark: "#5b84b8", top: "#ffffff", topDark: "#dbeafe", plat: "#dbeafe" },
+  { name: "Vulcão Maluco", short: "Vulcão", dot: "#ff7a1a", length: 24000, theme: "volcano", platType: "rock", starPlat: "rock",
+    sky: ["#3b0f2e", "#7c2d12", "#f59e0b"], sun: "#ffb347", hillFar: "#5b2333", hillNear: "#3f1d2a",
+    dirt: "#4a2c2a", dirtDark: "#33201f", top: "#ff7a1a", topDark: "#d94f04", plat: "#6b4a3f" },
+  { name: "Castelo do Chefão", short: "👑 Chefão", dot: "#e11d48", length: 23500, theme: "boss", platType: "crystal", starPlat: "crystal", night: true, boss: true,
+    sky: ["#160a2e", "#3b1470", "#7c1d3f"], sun: "#fda4af", hillFar: "#3d2673", hillNear: "#2a1850",
+    dirt: "#3a2a4d", dirtDark: "#281c38", top: "#8b5cf6", topDark: "#6d28d9", plat: "#7c5cd6" },
 ];
+function isBossWorld() { return !!WORLDS[worldIdx].boss; }
 
 /* ---------------- Estado ---------------- */
-let state = "menu"; // menu | countdown | playing | math | paused | finished | gameover
+let state = "menu"; // menu | countdown | playing | math | secret | paused | finished | gameover
 let heroIdx = 0, worldIdx = 0, rival = HEROES[2];
 let level = null, camX = 0, camY = 0, shake = 0, timeNow = 0;
-let particles = [], floaters = [];
+let particles = [], floaters = [], projectiles = [];
+const B = {}; // chefão (Rei Espinho)
+function resetBoss() {
+  Object.assign(B, {
+    active: false, defeated: false, hp: 5, maxHp: 5, mode: "hover", timer: 3.2,
+    throwTimer: 2.4, hitCd: 0, flash: 0, offset: 545, x: 0, y: 248, vy: 0, rot: 0, deadTimer: 0,
+  });
+}
+resetBoss();
 const P = {}; // jogador
 const G = {}; // corrida
 function resetPlayer() {
@@ -547,7 +632,10 @@ function resetRun() {
     hearts: 4, rings: 0, coins: 0, score: 0, combo: 0, comboTimer: 0,
     power: 0, time: 0, rivalX: 55, rivalPhase: 0, rivalDone: false, rivalTime: 0,
     brainsRight: 0, brainsSeen: 0, starsGot: 0, checkpoint: 180, finished: false,
+    maxHearts: 4, secretActive: false, powerTaps: 0, lastPowerTap: -9,
   });
+  resetBoss();
+  projectiles = [];
 }
 
 /* ---------------- Áudio mágico (WebAudio) ---------------- */
@@ -599,7 +687,7 @@ const AudioFX = {
     }
   },
   playStep(s, delay) {
-    if (state === "paused" || state === "math") return;
+    if (state === "paused" || state === "math" || state === "secret") return;
     const bar = Math.floor(s / 16) % 4, beat = s % 16;
     const roots = [261.6, 196.0, 220.0, 174.6]; // C G Am F
     const chords = [[523.3, 659.3, 784.0], [493.9, 587.3, 784.0], [523.3, 659.3, 880.0], [523.3, 698.5, 880.0]];
@@ -630,6 +718,8 @@ const AudioFX = {
   win() { [523, 659, 784, 1046, 784, 1046, 1318, 1568].forEach((f, i) => this.tone(f, 0.42, "triangle", 0.15, null, i * 0.14)); },
   lose() { [392, 370, 349, 311].forEach((f, i) => this.tone(f, 0.4, "triangle", 0.12, null, i * 0.2)); },
   star() { [1046, 1318, 1568, 2093].forEach((f, i) => this.tone(f, 0.3, "sine", 0.12, null, i * 0.06)); },
+  roar() { this.tone(180, 0.7, "sawtooth", 0.16, 70); this.tone(240, 0.6, "square", 0.08, 90, 0.08); this.noise(0.55, 0.12, 600); },
+  throwSnd() { this.noise(0.3, 0.09, 1800); this.tone(700, 0.28, "sine", 0.06, 260); },
 };
 
 /* ---------------- Construção da pista ---------------- */
@@ -651,7 +741,8 @@ function buildLevel(wIdx) {
     for (let i = 0; i < n; i++) { const t = i / (n - 1); fn(x + t * wdt, y - Math.sin(t * Math.PI) * hgt); }
   };
   const plat = (x, y, w, type) => L.platforms.push({ x, y, w, h: 30, type: type || "grass", baseY: y, phase: rnd() * 6.28 });
-  const walker = (x, kind) => L.enemies.push({ kind: kind || "walker", x, y: GROUND, baseX: x, range: 60 + rnd() * 50, dir: rnd() < .5 ? -1 : 1, speed: 55 + rnd() * 45 + wIdx * 18, dead: false, squash: 0 });
+  const diff = Math.min(wIdx, 3); // dificuldade sobe até o 4º mundo e estabiliza
+  const walker = (x, kind) => L.enemies.push({ kind: kind || "walker", x, y: GROUND, baseX: x, range: 60 + rnd() * 50, dir: rnd() < .5 ? -1 : 1, speed: 55 + rnd() * 45 + diff * 18, dead: false, squash: 0 });
   const flyer = x => L.enemies.push({ kind: "bee", x, y: 452, baseX: x, baseY: 452, range: 90, dir: -1, speed: 70, dead: false, squash: 0 });
 
   // Abertura amigável: anéis, placa, primeiro deslize, primeiro inimigo
@@ -668,7 +759,7 @@ function buildLevel(wIdx) {
     rings(x) { line(ring, x, 540, 7); return 420; },
     coinsArc(x) { arc(coin, x, 548, 8, 380, 135); return 460; },
     spikes(x) {
-      const w = 150 + wIdx * 35;
+      const w = 150 + diff * 35;
       L.obstacles.push({ kind: "spikes", x: x + 90, y: GROUND - 36, w, h: 36 });
       arc(ring, x, 548, 8, w + 220, 140);
       return w + 320;
@@ -681,13 +772,13 @@ function buildLevel(wIdx) {
       return 700;
     },
     gap(x) {
-      const gw = 175 + wIdx * 30 + rnd() * 40;
+      const gw = 175 + diff * 30 + rnd() * 40;
       closeSeg(x + 60); openSeg(x + 60 + gw);
       arc(ring, x + 20, 548, 7, gw + 90, 120);
       return gw + 260;
     },
     cloudGap(x) {
-      const gw = 330 + wIdx * 30;
+      const gw = 330 + diff * 30;
       closeSeg(x + 50); openSeg(x + 50 + gw);
       plat(x + 50 + gw / 2 - 85, 492, 170, "cloud");
       line(coin, x + 90, 420, 5, 58);
@@ -707,7 +798,7 @@ function buildLevel(wIdx) {
     },
     spring(x) {
       L.springs.push({ x: x + 120, y: GROUND, anim: 0 });
-      plat(x + 330, 302, 430, wIdx === 2 ? "crystal" : "grass");
+      plat(x + 330, 302, 430, world.platType);
       line(ring, x + 370, 248, 7, 56);
       line(coin, x + 60, 548, 3);
       return 860;
@@ -742,6 +833,7 @@ function buildLevel(wIdx) {
   const bagBase = ["rings", "coinsArc", "spikes", "enemy", "stairs", "gap", "barrier", "crates", "spring", "flyer", "boost", "brickRow", "ringCircle"];
   if (wIdx >= 1) bagBase.push("doubleEnemy", "cloudGap", "combo");
   if (wIdx >= 2) bagBase.push("doubleEnemy", "combo", "spikes", "flyer");
+  if (world.boss) bagBase.push("boost", "rings", "coinsArc"); // fôlego pra lutar com o chefão
   let bag = [];
   let cursor = 3550;
   while (cursor < L.length - 1500) {
@@ -751,17 +843,20 @@ function buildLevel(wIdx) {
     }
     const name = bag.pop();
     const used = patterns[name](cursor);
-    cursor += used + 175 + rnd() * 130 - wIdx * 18;
+    cursor += used + 175 + rnd() * 130 - diff * 18;
   }
   closeSeg(L.length + 900);
 
-  // Portais do Cérebro, estrelas secretas, checkpoints
-  [0.34, 0.7].forEach(f => L.brains.push({ x: L.length * f, y: 448, taken: false }));
+  // Portais da Perguntinha, estrelas secretas, checkpoints
+  [0.34, 0.7].forEach(f => L.brains.push({ x: L.length * f, y: 492, taken: false }));
   [0.2, 0.52, 0.86].forEach(f => {
     const sx = L.length * f;
-    plat(sx - 95, 372, 190, wIdx === 2 ? "crystal" : "cloud");
+    plat(sx - 95, 372, 190, world.starPlat);
     L.stars.push({ x: sx, y: 308, taken: false });
   });
+  // Ovo brilhante da personagem secreta, no meio da corrida
+  L.secretCapsule = { x: L.length * 0.58, y: 432, taken: false };
+  L.signs.push({ x: L.length * 0.58 - 620, text: "⭐ ???" });
   [0.33, 0.66].forEach(f => L.checkpoints.push({ x: L.length * f, active: false }));
   // Reta final festiva
   line(ring, L.length - 720, 500, 6, 58);
@@ -959,6 +1054,48 @@ function drawHero(c, id, x, y, scale, phase, opts) {
     rr(c, 2 + armSwing * .5, -50 + by, 9.5, 11, 4, "#ffffff");
     rr(c, 3 + armSwing * .62, -42 + by, 7.5, 13, 3.5, skin);
     circ(c, 7 + armSwing, -27 + by, 6.8, skin);
+  } else if (id === "lumi") {
+    // LUMI: estrelinha dourada de capa arco-íris, coroa e varinha mágica
+    const capeCols = ["#ff5da2", "#ffb300", "#37e08b", "#29b6ff"];
+    capeCols.forEach((col, i) => {
+      const sway = Math.sin(phase * 1.4 + i) * 5;
+      tri(c, -8, -62 + by + i * 3, -52 - i * 4, -34 + by + i * 9 + sway, -6, -26 + by + i * 2, col);
+    });
+    // perninhas e sapatinhos
+    rr(c, -5 + legSwing2 * .55, -22 - legLift2, 8, 16, 4, "#f59e0b");
+    shoe(c, -2 + legSwing2, -7 - legLift2, "#e11d48", "#fff");
+    rr(c, 1 + legSwing * .55, -22 - legLift, 8, 16, 4, "#f59e0b");
+    shoe(c, 4 + legSwing, -7 - legLift, "#e11d48", "#fff");
+    // bracinho de trás
+    rr(c, -16 + armSwing2 * .5, -52 + by, 7, 18, 3.5, "#f59e0b");
+    circ(c, -13 + armSwing2, -32 + by, 7, "#fff3d6");
+    // corpo de estrela
+    c.save(); c.translate(2, -52 + by); c.rotate(Math.sin(phase) * 0.06);
+    drawStarShape(c, 0, 0, 37, "#ff8a00");
+    drawStarShape(c, 0, 0, 33, "#ffd21f");
+    ell(c, 2, 8, 15, 13, "#fff3d6"); // barriguinha
+    // rostinho
+    ell(c, -4, -6, 6.5, 9, "#fff"); ell(c, 13, -6, 6.5, 9, "#fff");
+    ell(c, -2, -5, 3.2, 5.6, "#7c3aed"); ell(c, 15, -5, 3.2, 5.6, "#7c3aed");
+    circ(c, -1, -7, 1.3, "#fff"); circ(c, 16, -7, 1.3, "#fff");
+    ell(c, -13, 3, 6, 4.2, "rgba(255,110,160,.75)");
+    ell(c, 21, 3, 6, 4.2, "rgba(255,110,160,.75)");
+    c.strokeStyle = "#9a4a1f"; c.lineWidth = 2.6; c.lineCap = "round";
+    c.beginPath(); c.arc(5, 2, 7, 0.25, Math.PI - 0.25); c.stroke();
+    c.restore();
+    // coroinha
+    tri(c, -8, -84 + by, -6, -96 + by, -1, -86 + by, "#ffb300");
+    tri(c, -1, -86 + by, 3, -99 + by, 8, -86 + by, "#ffd21f");
+    tri(c, 8, -86 + by, 13, -96 + by, 15, -84 + by, "#ffb300");
+    rr(c, -8, -86 + by, 23, 6, 3, "#f59e0b");
+    circ(c, 3, -83 + by, 2.6, "#ff5da2");
+    // bracinho da frente com varinha
+    rr(c, 12 + armSwing * .5, -52 + by, 7, 18, 3.5, "#f59e0b");
+    circ(c, 16 + armSwing, -32 + by, 7.5, "#fff3d6");
+    c.strokeStyle = "#8a5a2b"; c.lineWidth = 4; c.lineCap = "round";
+    c.beginPath(); c.moveTo(18 + armSwing, -34 + by); c.lineTo(30 + armSwing, -56 + by); c.stroke();
+    drawStarShape(c, 32 + armSwing, -60 + by, 10, "#ff5da2");
+    drawStarShape(c, 32 + armSwing, -60 + by, 6, "#ffd21f");
   } else { // Mario / Luigi
     const mario = id === "mario";
     const cap = mario ? "#e52521" : "#22a83a";
@@ -1030,7 +1167,7 @@ function updateHud() {
   setText("ringCount", String(G.rings));
   setText("coinCount", String(G.coins));
   setText("scorePill", "⭐ " + G.score);
-  const hearts = "♥".repeat(Math.max(0, G.hearts)) + "♡".repeat(Math.max(0, 4 - G.hearts));
+  const hearts = "♥".repeat(Math.max(0, G.hearts)) + "♡".repeat(Math.max(0, (G.maxHearts || 4) - G.hearts));
   if (hudCache.hearts !== hearts) {
     hudCache.hearts = hearts;
     $("hearts").innerHTML = hearts.split("").map(ch => ch === "♥" ? "♥" : '<span class="off">♥</span>').join("");
@@ -1061,24 +1198,33 @@ function toast(msg, ms) {
   toastTimer = setTimeout(() => el.classList.remove("show"), ms || 1700);
 }
 function multiplier() { return clamp(1 + Math.floor(G.combo / 8), 1, 5); }
+function updateBossBar() {
+  const bar = $("bossBar");
+  bar.classList.toggle("on", isBossWorld() && B.active && !B.defeated);
+  $("bossHearts").innerHTML =
+    "♥".repeat(Math.max(0, B.hp)) + '<span class="off">' + "♥".repeat(Math.max(0, B.maxHp - B.hp)) + "</span>";
+}
 function addScore(base, x, y, label) {
-  const pts = base * multiplier();
+  const pts = base * multiplier() * (G.secretActive ? 2 : 1); // Lumi: pontos em dobro!
   G.score += pts;
   if (label) floater(x, y, label + " +" + pts, "#ffe66d", 30);
 }
 
 /* ---------------- Fluxo do jogo ---------------- */
 function showOverlay(id) {
-  ["menu", "countdown", "math", "pause", "finish", "gameover"].forEach(o =>
+  ["menu", "countdown", "math", "secret", "pause", "finish", "gameover"].forEach(o =>
     $(o).classList.toggle("show", o === id));
 }
 function toMenu() {
   state = "menu";
   document.body.classList.remove("in-game");
+  document.body.classList.remove("boss-world");
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
   level = buildLevel(worldIdx);
   resetPlayer(); resetRun();
   rival = HEROES.find((h, i) => i !== heroIdx && h.id !== "joao") || HEROES[1];
   particles = []; floaters = [];
+  updateBossBar();
   showOverlay("menu");
 }
 let countStart = 0, lastCount = -1;
@@ -1088,44 +1234,62 @@ function startRace() {
   resetPlayer(); resetRun();
   const others = HEROES.filter((h, i) => i !== heroIdx && h.id !== "joao");
   rival = others[Math.floor(Math.random() * others.length)];
-  $("dotRival").textContent = rival.name[0];
-  $("dotRival").style.background = rival.color;
+  if (isBossWorld()) {
+    B.active = true; G.rivalX = level.length;
+    $("dotRival").textContent = "👑";
+    $("dotRival").style.background = "#7c2d12";
+  } else {
+    $("dotRival").textContent = rival.name[0];
+    $("dotRival").style.background = rival.color;
+  }
+  document.body.classList.toggle("boss-world", isBossWorld());
+  if (isBossWorld()) { G.maxHearts = 5; G.hearts = 5; } // coração extra pra luta do chefão
   $("dotPlayer").style.background = HEROES[heroIdx].color;
   $("dotPlayer").style.color = "#fff";
   camX = 0; camY = 0; particles = []; floaters = [];
   document.body.classList.add("in-game");
   state = "countdown";
   countStart = performance.now(); lastCount = -1;
-  $("versus").textContent = (HEROES[heroIdx].id === "joao" ? "JOÃO" : "JOÃO (" + HEROES[heroIdx].name + ")") +
-    "  ⚔  " + rival.name + "  ·  " + WORLDS[worldIdx].name;
+  $("versus").textContent = isBossWorld()
+    ? "JOÃO  ⚔  👑 REI ESPINHO  ·  " + WORLDS[worldIdx].name
+    : (HEROES[heroIdx].id === "joao" ? "JOÃO" : "JOÃO (" + HEROES[heroIdx].name + ")") +
+      "  ⚔  " + rival.name + "  ·  " + WORLDS[worldIdx].name;
+  updateBossBar();
+  if (isBossWorld()) setTimeout(() => { if (state === "playing" || state === "countdown") { AudioFX.roar(); toast("👑 Pula na estrela da barriga dele quando ele descer!", 2600); } }, 2700);
   showOverlay("countdown");
   updateHud();
 }
 function finishRace() {
   state = "finished";
   G.finished = true;
-  const won = !G.rivalDone;
+  const won = isBossWorld() ? B.defeated : !G.rivalDone;
   const collectPct = (G.rings + G.coins) / Math.max(1, level.totalItems);
   let stars = 1;
   if (collectPct >= 0.42 || G.brainsRight >= 2) stars++;
   if (won || collectPct >= 0.65) stars++;
   stars = clamp(stars, 1, 3);
-  $("finishTitle").textContent = won ? "🏆 CAMPEÃO, JOÃO!" : "🏁 Boa corrida, João!";
+  $("finishTitle").textContent = isBossWorld() && B.defeated ? "👑 CHEFÃO DERROTADO, JOÃO!"
+    : won ? "🏆 CAMPEÃO, JOÃO!" : "🏁 Boa corrida, João!";
   $("finishStars").innerHTML = [1, 2, 3].map(i =>
     '<span class="' + (i <= stars ? "on" : "") + '">★</span>').join("");
-  $("finishMsg").textContent = won
-    ? "Tu venceste o " + rival.name + " e cruzaste a meta em 1º lugar! 🎉"
-    : "O " + rival.name + " chegou um pouquinho antes — na próxima tu pegas ele! 💨";
+  $("finishMsg").textContent = isBossWorld() && B.defeated
+    ? "Tu derrotaste o Rei Espinho e salvaste todos os mundos! 🎉👑"
+    : won
+      ? "Tu venceste o " + rival.name + " e cruzaste a meta em 1º lugar! 🎉"
+      : "O " + rival.name + " chegou um pouquinho antes — na próxima tu pegas ele! 💨";
   const t = G.time;
   const timeStr = Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
   $("finishStats").innerHTML =
     '<div class="stat"><small>TEMPO</small>' + timeStr + '</div>' +
     '<div class="stat"><small>ANÉIS</small>◎ ' + G.rings + '</div>' +
     '<div class="stat"><small>MOEDAS</small>● ' + G.coins + '</div>' +
-    '<div class="stat"><small>ESTRELAS</small>★ ' + G.starsGot + '/3</div>' +
-    '<div class="stat"><small>CÉREBRO</small>🧠 ' + G.brainsRight + '/2</div>' +
+    '<div class="stat"><small>SEGREDOS</small>★ ' + G.starsGot + '/3</div>' +
+    '<div class="stat"><small>PERGUNTAS</small>⭐ ' + G.brainsRight + '/2</div>' +
+    (G.secretActive ? '<div class="stat"><small>SECRETA</small>🌈 LUMI</div>' : "") +
     '<div class="stat"><small>PONTOS</small>' + G.score + '</div>';
-  $("btnNext").textContent = worldIdx < 2 ? "Próximo mundo ▶" : "Jogar o Céu de novo ▶";
+  $("btnNext").textContent = worldIdx < WORLDS.length - 2 ? "Próximo mundo ▶"
+    : worldIdx === WORLDS.length - 2 ? "👑 Fase do Chefão ▶" : "Jogar o Chefão de novo ▶";
+  updateBossBar();
   AudioFX.win();
   for (let i = 0; i < 5; i++)
     setTimeout(() => burst(P.x - 200 + Math.random() * 500, P.y - 260 - Math.random() * 160,
@@ -1135,6 +1299,9 @@ function finishRace() {
 function gameOver() {
   state = "gameover";
   P.dead = true;
+  $("overMsg").textContent = isBossWorld()
+    ? "O Rei Espinho é forte, João! Pula na estrela da barriga dele quando ele descer. Tu consegues! 💪"
+    : "Os heróis acreditam em ti. Tenta outra vez — tu consegues!";
   AudioFX.lose();
   setTimeout(() => { if (state === "gameover") showOverlay("gameover"); }, 550);
 }
@@ -1147,86 +1314,157 @@ function resumeGame() {
   state = "playing"; showOverlay(null);
 }
 
-/* ---------------- Portal do Cérebro (matemática) ---------------- */
-let mathAnswer = 0, mathAttempts = 0, mathLock = false;
+/* ---------------- Portal da Perguntinha (3 anos!) ----------------
+   Só contar até 3, cores, animais, formas e achar a figura.
+   Botões gigantes, voz que lê a pergunta e nenhum castigo:
+   errar é só tentar de novo. */
+let mathAttempts = 0, mathLock = false, currentSpeak = "";
+function speakText(txt) {
+  if (AudioFX.muted || !("speechSynthesis" in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = "pt-BR"; u.rate = 0.92; u.pitch = 1.15;
+    speechSynthesis.speak(u);
+  } catch (_) {}
+}
 function makeQuestion() {
   const rnd = Math.random;
-  const types = worldIdx === 0
-    ? ["add", "sub", "mulSmall", "seq", "double"]
-    : worldIdx === 1
-      ? ["mul", "div", "seq", "missing", "addBig"]
-      : ["mul", "div", "seqHard", "missing", "square", "half"];
-  const type = types[Math.floor(rnd() * types.length)];
-  let q = "", a = 0;
   const ri = (lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
-  if (type === "add") { const x = ri(14, 68), y = ri(9, 49); q = x + " + " + y + " = ?"; a = x + y; }
-  else if (type === "addBig") { const x = ri(47, 189), y = ri(28, 96); q = x + " + " + y + " = ?"; a = x + y; }
-  else if (type === "sub") { const x = ri(32, 95), y = ri(8, x - 9); q = x + " − " + y + " = ?"; a = x - y; }
-  else if (type === "mulSmall") { const x = ri(3, 6), y = ri(3, 9); q = x + " × " + y + " = ?"; a = x * y; }
-  else if (type === "mul") { const x = ri(6, 12), y = ri(4, 9); q = x + " × " + y + " = ?"; a = x * y; }
-  else if (type === "div") { const y = ri(3, 9), a0 = ri(4, 12); q = (y * a0) + " ÷ " + y + " = ?"; a = a0; }
-  else if (type === "double") { const x = ri(13, 47); q = "O dobro de " + x + " é…?"; a = x * 2; }
-  else if (type === "half") { const x = ri(14, 48); q = "A metade de " + (x * 2) + " é…?"; a = x; }
-  else if (type === "square") { const x = ri(4, 11); q = x + " × " + x + " = ?"; a = x * x; }
-  else if (type === "missing") { const x = ri(7, 15), a0 = ri(6, 18); q = x + " + ? = " + (x + a0); a = a0; }
-  else if (type === "seq") { const s = ri(3, 20), d = ri(3, 8); q = s + ", " + (s + d) + ", " + (s + 2 * d) + ", ?"; a = s + 3 * d; }
-  else { const s = ri(2, 9), d = ri(4, 9); q = s + ", " + (s + d) + ", " + (s + 2 * d) + ", " + (s + 3 * d) + ", ?"; a = s + 4 * d; }
-  const opts = new Set([a]);
-  while (opts.size < 3) {
-    const off = [1, -1, 2, -2, 10, -10, 5][Math.floor(rnd() * 7)];
-    if (a + off > 0) opts.add(a + off);
+  const pick = arr => arr[Math.floor(rnd() * arr.length)];
+  const shuffle = arr => arr.sort(() => rnd() - .5);
+  const emojiOpt = (emoji, correct, size) => ({
+    html: '<span class="opt-emoji"' + (size ? ' style="font-size:' + size + 'cqw"' : "") + ">" + emoji + "</span>",
+    correct: !!correct,
+  });
+  const numOpt = (n, correct) => ({ html: String(n), correct: !!correct });
+  const type = pick(["count", "count", "color", "animal", "find", "food", "shape", "big", "body"]);
+  if (type === "count") {
+    const item = pick(["⭐", "🍎", "❤️", "🐶", "🍓", "◎"]);
+    const n = pick([1, 2, 2, 3, 3]);
+    const nums = shuffle([...new Set([n, n + 1, Math.max(1, n - 1), n + 2])].slice(0, 3));
+    return {
+      q: "Quantos tem?", visual: Array(n).fill(item).join(" "),
+      speak: "Quantos tem? Conta com o dedinho!",
+      opts: nums.map(v => numOpt(v, v === n)),
+    };
   }
-  return { q, a, opts: [...opts].sort(() => rnd() - .5) };
+  if (type === "color") {
+    const colors = [["VERMELHO", "🔴"], ["AZUL", "🔵"], ["VERDE", "🟢"], ["AMARELO", "🟡"], ["ROXO", "🟣"], ["LARANJA", "🟠"]];
+    const target = pick(colors);
+    const others = shuffle(colors.filter(c => c !== target)).slice(0, 2);
+    return {
+      q: "Toca no " + target[0] + "!", visual: "🎨",
+      speak: "Toca no " + target[0].toLowerCase() + "!",
+      opts: shuffle([target, ...others]).map(c => emojiOpt(c[1], c === target)),
+    };
+  }
+  if (type === "animal") {
+    const animals = [["AU AU", "🐶"], ["MIAU", "🐱"], ["MUUU", "🐮"], ["PIU PIU", "🐤"], ["ROAR", "🦁"], ["QUÁ QUÁ", "🦆"]];
+    const target = pick(animals);
+    const others = shuffle(animals.filter(a => a !== target)).slice(0, 2);
+    return {
+      q: "Quem faz " + target[0] + "?", visual: "🔊 " + target[0],
+      speak: "Quem faz " + target[0].toLowerCase() + "?",
+      opts: shuffle([target, ...others]).map(a => emojiOpt(a[1], a === target)),
+    };
+  }
+  if (type === "find" || type === "food" || type === "body") {
+    const sets = {
+      find: [["a ESTRELA", "⭐"], ["o CORAÇÃO", "❤️"], ["a BOLA", "🔵"], ["o SOL", "☀️"], ["a FLOR", "🌸"], ["a LUA", "🌙"]],
+      food: [["a BANANA", "🍌"], ["a MAÇÃ", "🍎"], ["a UVA", "🍇"], ["o MORANGO", "🍓"], ["a LARANJA", "🍊"]],
+      body: [["o OLHO", "👁️"], ["a ORELHA", "👂"], ["o NARIZ", "👃"], ["a BOCA", "👄"], ["a MÃO", "✋"]],
+    };
+    const set = sets[type];
+    const target = pick(set);
+    const others = shuffle(set.filter(a => a !== target)).slice(0, 2);
+    return {
+      q: "Onde está " + target[0] + "?", visual: "👀",
+      speak: "Onde está " + target[0].toLowerCase() + "?",
+      opts: shuffle([target, ...others]).map(a => emojiOpt(a[1], a === target)),
+    };
+  }
+  if (type === "shape") {
+    const shapes = [["CÍRCULO", "🔵"], ["QUADRADO", "🟩"], ["TRIÂNGULO", "🔺"], ["CORAÇÃO", "❤️"], ["ESTRELA", "⭐"]];
+    const target = pick(shapes);
+    const others = shuffle(shapes.filter(a => a !== target)).slice(0, 2);
+    return {
+      q: "Toca no " + target[0] + "!", visual: "👀",
+      speak: "Toca no " + target[0].toLowerCase() + "!",
+      opts: shuffle([target, ...others]).map(a => emojiOpt(a[1], a === target)),
+    };
+  }
+  // big: toca no maior
+  const item = pick(["⭐", "🐶", "🍎", "❤️"]);
+  return {
+    q: "Toca no MAIOR!", visual: "👀",
+    speak: "Toca no maior de todos!",
+    opts: shuffle([emojiOpt(item, true, 8.6), emojiOpt(item, false, 3.4), emojiOpt(item, false, 5.4)]),
+  };
 }
 function openMath() {
   state = "math";
   mathAttempts = 0; mathLock = false;
-  const { q, a, opts } = makeQuestion();
-  mathAnswer = a;
+  const { q, visual, speak, opts } = makeQuestion();
+  currentSpeak = speak;
   $("mathQ").textContent = q;
+  $("mathVisual").textContent = visual;
   $("mathFeed").textContent = "";
   const box = $("answers");
   box.innerHTML = "";
-  opts.forEach(v => {
+  opts.forEach(opt => {
     const b = document.createElement("button");
-    b.className = "answer"; b.textContent = v;
-    b.addEventListener("click", () => answerMath(b, v));
+    b.className = "answer"; b.innerHTML = opt.html;
+    b.dataset.correct = opt.correct ? "1" : "0";
+    b.setAttribute("aria-label", opt.correct ? "Resposta certa" : "Resposta");
+    b.addEventListener("click", () => answerMath(b, opt.correct));
     box.appendChild(b);
   });
   showOverlay("math");
   AudioFX.tone(880, 0.25, "sine", 0.12); AudioFX.tone(1175, 0.3, "sine", 0.12, null, 0.12);
+  speakText(speak);
 }
-function answerMath(btn, value) {
-  if (mathLock || state !== "math") return;
-  if (value === mathAnswer) {
+function closeMath(delay) {
+  setTimeout(() => { if (state === "math") { state = "playing"; showOverlay(null); } }, delay);
+}
+function answerMath(btn, correct) {
+  if (mathLock || state !== "math" || btn.disabled) return;
+  if (correct) {
     mathLock = true;
     btn.classList.add("right");
     const firstTry = mathAttempts === 0;
     if (firstTry) G.brainsRight++;
-    $("mathFeed").textContent = firstTry ? "🎉 GENIAL, João! Turbo + escudo!" : "✅ Isso aí, João! Turbo + escudo!";
+    $("mathFeed").textContent = pickPraise();
+    speakText("Muito bem, João!");
     AudioFX.correct();
     G.score += firstTry ? 300 : 150;
     P.shield = true; P.boostTimer = Math.max(P.boostTimer, 2.6); P.invincible = Math.max(P.invincible, 2.6);
     burst(P.x, P.y - 60, ["#c084fc", "#ffd21f", "#fff", "#37e08b"], 42, 340, 1, 7);
-    setTimeout(() => { if (state === "math") { state = "playing"; showOverlay(null); } }, 780);
+    closeMath(950);
   } else {
     mathAttempts++;
     btn.classList.add("wrong"); btn.disabled = true;
     AudioFX.wrong();
     if (mathAttempts >= 2) {
       mathLock = true;
-      $("mathFeed").textContent = "A resposta era " + mathAnswer + ". Na próxima tu acertas! 💪";
-      [...$("answers").children].forEach(b => { if (Number(b.textContent) === mathAnswer) b.classList.add("right"); });
+      $("mathFeed").textContent = "É esse aqui, ó! ⭐";
+      speakText("É esse aqui!");
+      [...$("answers").children].forEach(b => { if (b.dataset.correct === "1") b.classList.add("right"); });
       P.shield = true;
-      setTimeout(() => { if (state === "math") { state = "playing"; showOverlay(null); } }, 1500);
+      closeMath(1600);
     } else {
-      $("mathFeed").textContent = "Quase! Pensa mais um pouquinho… 🤔";
+      $("mathFeed").textContent = "Ops! Tenta outra vez 💪";
+      speakText("Ops! Tenta outra vez!");
     }
   }
+}
+function pickPraise() {
+  return ["🎉 MUITO BEM, João!", "⭐ Isso aí, João!", "🌈 GENIAL, João!", "🏆 Tu és um campeão!"][Math.floor(Math.random() * 4)];
 }
 
 /* ---------------- Ações do jogador ---------------- */
 function hero() { return HEROES[heroIdx]; }
+function heroId() { return G.secretActive ? "lumi" : hero().id; }
 function pressJump() {
   AudioFX.init();
   if (state !== "playing") return;
@@ -1236,7 +1474,11 @@ function pressJump() {
   } else if (P.jumps < 2) {
     // Pulo duplo com personalidade
     P.jumps = 2; P.flyTime = 0;
-    if (hero().id === "sonic") {
+    if (heroId() === "lumi") {
+      P.vy = -900;
+      burst(P.x, P.y - 30, ["#ff5da2", "#ffd21f", "#29b6ff", "#fff"], 24, 280, 0.6, 7, 60);
+      floater(P.x, P.y - 140, "🌈 LUMI!", "#ffb3ec", 32);
+    } else if (hero().id === "sonic") {
       P.vy = Math.min(P.vy, -140); P.boostTimer = Math.max(P.boostTimer, 0.42);
       P.invincible = Math.max(P.invincible, 0.45);
       burst(P.x - 20, P.y - 40, ["#29b6ff", "#fff", "#ffd21f"], 18, 260, 0.5, 6, 0);
@@ -1276,12 +1518,36 @@ function releaseSlide() { P.slideHeld = false; }
 function pressPower() {
   AudioFX.init();
   if (state !== "playing") return;
-  if (G.power < 100) { toast("★ Junta anéis e moedas pra encher o PODER!", 1300); return; }
+  if (G.power < 100) {
+    // Segredo: tocar 3× seguidas no PODER no meio da corrida chama a Lumi!
+    if (!G.secretActive) {
+      G.powerTaps = (G.time - G.lastPowerTap < 1.3) ? G.powerTaps + 1 : 1;
+      G.lastPowerTap = G.time;
+      if (G.powerTaps >= 3) {
+        G.powerTaps = 0;
+        if (P.x > level.length * 0.3) { activateSecret(); return; }
+        toast("⭐ Ainda não… corre mais um pouquinho!", 1400);
+        return;
+      }
+      if (G.powerTaps === 2) { toast("⭐ …?", 900); return; }
+    }
+    toast("★ Junta anéis e moedas pra encher o PODER!", 1300); return;
+  }
   G.power = 0;
   P.powerTimer = 5;
   P.invincible = Math.max(P.invincible, 5);
   AudioFX.power();
-  toast("★ " + hero().power.toUpperCase() + "! ★", 1600);
+  toast("★ " + (G.secretActive ? "BRILHO DA LUMI" : hero().power.toUpperCase()) + "! ★", 1600);
+  if (isBossWorld() && B.active && !B.defeated) {
+    // estrela teleguiada direto no chefão!
+    for (let i = 0; i < 22; i++) {
+      const t = i / 22;
+      particles.push({ x: lerp(P.x + 30, B.x, t), y: lerp(P.y - 60, B.y, t) + Math.sin(t * 9) * 26,
+        vx: 0, vy: 0, life: .55, maxLife: .55, size: 8, color: "#ffd21f", grav: 0, shape: "star", rot: t * 6 });
+    }
+    B.hitCd = 0;
+    hitBoss("power");
+  }
   burst(P.x, P.y - 50, [hero().color, "#ffd21f", "#fff", "#ff5da2"], 55, 420, 1.1, 8, 240);
   if (hero().id === "knuckles") {
     shake = Math.max(shake, 13);
@@ -1300,6 +1566,7 @@ function pressPower() {
   if (hero().id === "tails" && !P.grounded) P.vy = Math.min(P.vy, -520);
 }
 function hurtPlayer(knockUp) {
+  if (G.secretActive) return false; // Lumi é invencível!
   if (P.invincible > 0 || P.powerTimer > 0 || state !== "playing") return false;
   if (P.shield) {
     P.shield = false; P.invincible = 1.6; P.stumble = 0.45;
@@ -1324,7 +1591,7 @@ function collectItem(it) {
   it.taken = true;
   G.combo++; G.comboTimer = 2.6;
   const before = G.power;
-  G.power = clamp(G.power + 4.5, 0, 100);
+  G.power = clamp(G.power + (G.secretActive ? 9 : 4.5), 0, 100);
   if (before < 100 && G.power >= 100) { AudioFX.powerReady(); toast("★ PODER PRONTO! Toca no botão roxo! ★", 1500); }
   if (it.kind === "ring") { G.rings++; AudioFX.ring(G.combo); }
   else { G.coins++; AudioFX.coin(G.combo); }
@@ -1332,9 +1599,141 @@ function collectItem(it) {
   burst(it.x, it.y, it.kind === "ring" ? ["#ffd21f", "#fff3a0", "#fff"] : ["#ffb300", "#ffe66d", "#fff"], 9, 190, 0.5, 5, 120);
 }
 
+/* ---------------- Personagem secreta: LUMI ---------------- */
+function activateSecret() {
+  if (G.secretActive || state !== "playing") return;
+  G.secretActive = true;
+  G.maxHearts = 5;
+  G.hearts = Math.min(5, G.hearts + 1);
+  G.power = 100;
+  P.shield = true;
+  P.invincible = Math.max(P.invincible, 2.5);
+  $("dotPlayer").textContent = "⭐";
+  $("dotPlayer").style.background = "#ff5da2";
+  burst(P.x, P.y - 60, ["#ff5da2", "#ffd21f", "#37e08b", "#29b6ff", "#c084fc", "#fff"], 80, 460, 1.3, 9, 160);
+  AudioFX.power(); AudioFX.star();
+  speakText("Personagem secreta! A Lumi veio correr contigo, João!");
+  state = "secret";
+  showOverlay("secret");
+  updateHud();
+}
+
+/* ---------------- Chefão: REI ESPINHO ---------------- */
+function hitBoss(source) {
+  if (!B.active || B.defeated || B.hitCd > 0) return false;
+  B.hp--;
+  B.flash = 0.4; B.hitCd = 1.15;
+  shake = Math.max(shake, 11);
+  addScore(200, B.x, B.y - 110, "💥");
+  burst(B.x, B.y, ["#ffd21f", "#ff5d7e", "#fff", "#c084fc"], 44, 400, 0.95, 8, 300);
+  AudioFX.stomp(); AudioFX.roar();
+  G.power = clamp(G.power + 25, 0, 100);
+  updateBossBar();
+  if (B.hp <= 0) { defeatBoss(); return true; }
+  toast("💥 Acertaste o Rei Espinho! Faltam " + B.hp + "!", 1500);
+  B.mode = "retreat"; B.timer = 1.15;
+  return true;
+}
+function defeatBoss() {
+  B.defeated = true; B.mode = "dead"; B.vy = -260; B.deadTimer = 0;
+  G.score += 1000;
+  if (G.hearts < G.maxHearts) G.hearts++;
+  G.power = 100;
+  shake = Math.max(shake, 16);
+  burst(B.x, B.y, ["#ffd21f", "#ff5da2", "#37e08b", "#29b6ff", "#fff"], 110, 520, 1.5, 10, 320);
+  floater(B.x, B.y - 130, "👑 +1000", "#ffe66d", 44);
+  AudioFX.win();
+  speakText("Chefão derrotado! Muito bem, João!");
+  toast("👑 CHEFÃO DERROTADO! Corre pra meta, João!", 2600);
+  updateBossBar();
+}
+function updateBoss(dt) {
+  if (!isBossWorld() || !B.active) return;
+  B.hitCd = Math.max(0, B.hitCd - dt);
+  B.flash = Math.max(0, B.flash - dt);
+  if (B.defeated) {
+    B.deadTimer += dt;
+    B.vy += 900 * dt; B.y += B.vy * dt; B.rot += dt * 7; B.x += 130 * dt;
+    return;
+  }
+  B.timer -= dt;
+  let targetOffset = 545, targetY = 248;
+  if (B.mode === "hover") {
+    targetOffset = 545; targetY = 248;
+    B.throwTimer -= dt;
+    if (B.throwTimer <= 0) {
+      B.throwTimer = 2.9 + Math.random() * 0.9;
+      projectiles.push({ x: B.x - 55, y: B.y + 45, vx: -80, vy: 140, rot: 0, bounces: 0, life: 5 });
+      AudioFX.throwSnd();
+      floater(B.x - 40, B.y - 95, "⚠️", "#ffe66d", 34);
+    }
+    if (B.timer <= 0) { B.mode = "telegraph"; B.timer = 0.75; AudioFX.roar(); }
+  } else if (B.mode === "telegraph") {
+    targetOffset = 330; targetY = 300;
+    if (B.timer <= 0) { B.mode = "vulnerable"; B.timer = 2.15; toast("⭐ PULA na estrela da barriga dele!", 1300); }
+  } else if (B.mode === "vulnerable") {
+    targetOffset = 84; targetY = GROUND - 104;
+    if (B.timer <= 0) { B.mode = "retreat"; B.timer = 1.05; }
+  } else { // retreat
+    targetOffset = 545; targetY = 248;
+    if (B.timer <= 0) { B.mode = "hover"; B.timer = 2.7; B.throwTimer = Math.min(B.throwTimer, 1.6); }
+  }
+  B.offset = lerp(B.offset, targetOffset, Math.min(1, dt * 3.4));
+  B.x = P.x + B.offset;
+  B.y = lerp(B.y, targetY, Math.min(1, dt * 3.8));
+  // colisão com o jogador
+  const dx = P.x - B.x, dy = (P.y - 38) - B.y;
+  if (dx * dx + dy * dy < 118 * 118 && B.hitCd <= 0) {
+    if (B.mode === "vulnerable" && (!P.grounded || P.vy > 60 || G.secretActive || P.powerTimer > 0)) {
+      if (hitBoss("stomp")) { P.vy = -930; P.jumps = 1; P.grounded = false; }
+    } else if (P.sliding > 0 && P.grounded) {
+      // deslizou por baixo do chefão: desviou!
+    } else if (P.powerTimer > 0 || G.secretActive) {
+      P.vy = Math.min(P.vy, -520); // ricocheteia sem se machucar
+      B.hitCd = 0.7;
+      toast("⭐ Espera ele descer e pula na estrela!", 1200);
+    } else {
+      // esbarrão sem perder coração: só empurra e ensina a pular na estrela
+      P.vy = -540; P.stumble = Math.max(P.stumble, 0.45);
+      P.invincible = Math.max(P.invincible, 1.2);
+      toast("⭐ Pula na estrela da barriga dele, João!", 1300);
+      AudioFX.tone(300, 0.25, "square", 0.09, 180);
+      B.mode = "retreat"; B.timer = 1.05; B.hitCd = 0.9;
+    }
+  }
+}
+function updateProjectiles(dt) {
+  const pcx = P.x, pcy = P.y - (P.sliding > 0 ? 20 : 38);
+  for (const pr of projectiles) {
+    pr.life -= dt; pr.rot += dt * 9;
+    pr.vy += 980 * dt;
+    pr.x += pr.vx * dt; pr.y += pr.vy * dt;
+    if (pr.y > GROUND - 26) {
+      pr.y = GROUND - 26;
+      if (pr.bounces < 1) { pr.vy = -430; pr.bounces++; }
+      else { pr.vy = 0; pr.vx = -360; }
+    }
+    const dx = pcx - pr.x, dy = pcy - pr.y;
+    if (dx * dx + dy * dy < 58 * 58) {
+      pr.life = 0;
+      const stomping = P.vy > 130 && P.y < pr.y + 22;
+      if (stomping || P.powerTimer > 0 || G.secretActive) {
+        addScore(50, pr.x, pr.y - 56, "💥");
+        burst(pr.x, pr.y, ["#cbd5e1", "#ffd21f", "#fff"], 24, 320, 0.7, 7);
+        AudioFX.stomp();
+        if (stomping) { P.vy = -880; P.jumps = 1; }
+      } else {
+        hurtPlayer(true);
+      }
+    }
+  }
+  projectiles = projectiles.filter(pr => pr.life > 0 && pr.x > camX - 260);
+}
+
 /* ---------------- Atualização ---------------- */
 function playerSpeed() {
-  let s = 462 * hero().speed + worldIdx * 26 + clamp(P.x / level.length, 0, 1) * 58;
+  let s = 462 * hero().speed + Math.min(worldIdx, 4) * 24 + clamp(P.x / level.length, 0, 1) * 58;
+  if (G.secretActive) s += 42;
   if (P.boostTimer > 0) s += 285;
   if (P.powerTimer > 0) s += 135;
   if (P.sliding > 0 && P.grounded) s += 70;
@@ -1352,14 +1751,23 @@ function updatePlaying(dt) {
   P.squash = lerp(P.squash, 0, dt * 10);
 
   const speed = playerSpeed();
+  const arenaLock = isBossWorld() && B.active && !B.defeated && P.x >= level.length - 780;
+  if (arenaLock) P.x = level.length - 780;
   const prevY = P.y;
   const wasGrounded = P.grounded;
 
   // gravidade com personalidade
   let grav = 2450;
-  const id = hero().id;
-  if (!P.grounded && P.jumpHeld && P.jumps >= 2) {
-    if (id === "tails" && P.flyTime < 1.25) {
+  const id = heroId();
+  if (!P.grounded && P.jumpHeld && (P.jumps >= 2 || id === "lumi")) {
+    if (id === "lumi") {
+      if (P.y > 155) P.vy = lerp(P.vy, -255, dt * 6);
+      else P.vy = lerp(P.vy, 30, dt * 6);
+      grav = 0;
+      if (Math.random() < .75)
+        particles.push({ x: P.x - 30, y: P.y - 24 - Math.random() * 40, vx: -190, vy: 40, life: .55, maxLife: .55, size: 6.5,
+          color: ["#ff5da2", "#ffd21f", "#37e08b", "#29b6ff", "#c084fc"][Math.floor(Math.random() * 5)], grav: 0, shape: "star", rot: Math.random() * 6 });
+    } else if (id === "tails" && P.flyTime < 1.25) {
       P.flyTime += dt;
       P.vy = lerp(P.vy, -265, dt * 7);
       grav = 0;
@@ -1368,9 +1776,9 @@ function updatePlaying(dt) {
     else if (id === "luigi" && P.vy > 0) { P.vy = Math.min(P.vy, 225); grav = 700; }
   }
   P.vy = Math.min(P.vy + grav * dt, 1450);
-  P.x += speed * dt;
+  if (!arenaLock) P.x += speed * dt;
   P.y += P.vy * dt;
-  P.phase += dt * (P.grounded || wasGrounded ? speed / 26 : 7);
+  P.phase += dt * (P.grounded || wasGrounded ? (arenaLock ? 13 : speed / 26) : 7);
 
   // plataformas de mão única (chão, flutuantes, caixas vivas)
   P.grounded = false;
@@ -1412,8 +1820,8 @@ function updatePlaying(dt) {
     if (P.jumps === 0 && P.coyote <= 0) P.jumps = 1; // caiu da borda: ainda tem pulo duplo
   }
   if (P.jumpBuffer > 0) P.jumpBuffer -= dt;
-  if (P.powerTimer > 0 || P.boostTimer > 0) {
-    const cols = P.powerTimer > 0
+  if (P.powerTimer > 0 || P.boostTimer > 0 || G.secretActive) {
+    const cols = (P.powerTimer > 0 || G.secretActive)
       ? ["#ff5da2", "#ffd21f", "#37e08b", "#29b6ff", "#c084fc"]
       : [hero().color, "#fff", "#ffd21f"];
     particles.push({ x: P.x - 26, y: P.y - 18 - Math.random() * 52, vx: -speed * .55, vy: (Math.random() - .5) * 60, life: .5, maxLife: .5, size: 5 + Math.random() * 6, color: cols[Math.floor(Math.random() * cols.length)], grav: 0, shape: "star", rot: Math.random() * 6 });
@@ -1421,28 +1829,30 @@ function updatePlaying(dt) {
 
   // queda no buraco
   if (P.y > 800) {
-    const hadShield = P.shield;
+    const hadShield = P.shield || G.secretActive;
     if (!hadShield) { G.hearts--; G.combo = 0; }
-    else P.shield = false;
+    else if (!G.secretActive) P.shield = false;
     AudioFX.hurt(); shake = Math.max(shake, 8);
     if (G.hearts <= 0) { gameOver(); return; }
-    toast(hadShield ? "🛡 O escudo te salvou da queda!" : "💫 Opa! De volta pra pista, João!", 1400);
+    toast(G.secretActive ? "🌈 A Lumi te salvou da queda!" : hadShield ? "🛡 O escudo te salvou da queda!" : "💫 Opa! De volta pra pista, João!", 1400);
     P.x = Math.max(180, Math.min(P.lastSafeX - 330, P.x - 330));
     P.y = GROUND - 4; P.vy = 0; P.invincible = 2; P.stumble = 0.4; P.jumps = 0;
     camX = Math.max(0, P.x - 340);
   }
 
   const pcx = P.x, pcy = P.y - (P.sliding > 0 ? 20 : 38);
-  const magnet = P.powerTimer > 0 && (id === "joao" || id === "mario" || id === "luigi");
+  const magnet = G.secretActive || (P.powerTimer > 0 && (hero().id === "joao" || hero().id === "mario" || hero().id === "luigi"));
+  const magnetR = G.secretActive ? 340 : 210;
 
   // itens
   for (const it of level.items) {
-    if (it.taken || Math.abs(it.x - pcx) > 420) continue;
+    if (it.taken || Math.abs(it.x - pcx) > 520) continue;
     const dx = pcx - it.x, dy = pcy - it.y;
     const d2 = dx * dx + dy * dy;
-    if (magnet && d2 < 210 * 210 && d2 > 1) {
+    if (magnet && d2 < magnetR * magnetR && d2 > 1) {
       const d = Math.sqrt(d2);
-      it.x += dx / d * 620 * dt; it.y += dy / d * 620 * dt;
+      const pull = G.secretActive ? 780 : 620;
+      it.x += dx / d * pull * dt; it.y += dy / d * pull * dt;
     }
     if (d2 < 56 * 56) collectItem(it);
   }
@@ -1458,11 +1868,21 @@ function updatePlaying(dt) {
       toast("⭐ Estrela secreta " + G.starsGot + "/3! Olho de águia, João!", 1600);
     }
   }
-  // portais do cérebro
+  // ovo brilhante: ativa a personagem secreta!
+  const cap = level.secretCapsule;
+  if (cap && !cap.taken && !G.secretActive) {
+    const dx = pcx - cap.x, dy = pcy - cap.y;
+    if (dx * dx + dy * dy < 72 * 72) {
+      cap.taken = true;
+      activateSecret();
+      return;
+    }
+  }
+  // portais da perguntinha
   for (const b of level.brains) {
     if (b.taken) continue;
     const dx = pcx - b.x, dy = pcy - b.y;
-    if (dx * dx + dy * dy < 66 * 66) {
+    if (dx * dx + dy * dy < 90 * 90) {
       b.taken = true; G.brainsSeen++;
       burst(b.x, b.y, ["#c084fc", "#fff", "#ffd21f"], 34, 320, 0.9, 7, 120);
       openMath();
@@ -1496,7 +1916,7 @@ function updatePlaying(dt) {
     } else if (o.kind === "barrier") {
       if (P.sliding <= 0) hurtPlayer(false);
     } else if (o.kind === "crate" && o.alive) {
-      if (P.sliding > 0 || P.powerTimer > 0 || id === "knuckles" || P.slam) breakCrate(o);
+      if (P.sliding > 0 || P.powerTimer > 0 || G.secretActive || hero().id === "knuckles" || P.slam) breakCrate(o);
       else if (!(P.vy >= 0 && prevY <= o.y + 18)) { // bateu de lado
         if (hurtPlayer(true)) breakCrate(o, true);
         else breakCrate(o);
@@ -1519,7 +1939,7 @@ function updatePlaying(dt) {
     const dx = pcx - e.x, dy = pcy - ey;
     if (dx * dx + dy * dy < 58 * 58) {
       const stomping = P.vy > 130 && P.y < ey + 26;
-      if (stomping || P.powerTimer > 0) {
+      if (stomping || P.powerTimer > 0 || G.secretActive) {
         e.dead = true; e.squash = 0.45;
         G.combo++; G.comboTimer = 2.6;
         G.power = clamp(G.power + 13, 0, 100);
@@ -1536,15 +1956,15 @@ function updatePlaying(dt) {
   for (const cp of level.checkpoints) {
     if (!cp.active && P.x >= cp.x) {
       cp.active = true; G.checkpoint = cp.x;
-      if (G.hearts < 4) G.hearts++;
+      if (G.hearts < G.maxHearts) G.hearts++;
       AudioFX.checkpoint();
       toast("🚩 Checkpoint! Coração recuperado!", 1500);
       burst(cp.x, GROUND - 130, ["#37e08b", "#fff", "#ffd21f"], 30, 320, 0.9, 7, 260);
     }
   }
-  // rival (corrida de verdade!)
-  if (!G.rivalDone) {
-    let rs = 492 + worldIdx * 27 + Math.sin(G.time * 0.7) * 26;
+  // rival (corrida de verdade!) — no mundo do chefão, quem persegue é o Rei Espinho
+  if (!G.rivalDone && !isBossWorld()) {
+    let rs = 492 + Math.min(worldIdx, 4) * 25 + Math.sin(G.time * 0.7) * 26;
     const diff = G.rivalX - P.x;
     if (diff > 650) rs *= 0.9;
     else if (diff < -650) rs *= 1.07;
@@ -1552,13 +1972,15 @@ function updatePlaying(dt) {
     G.rivalPhase += dt * rs / 26;
     if (G.rivalX >= level.length) { G.rivalDone = true; G.rivalTime = G.time; G.rivalX = level.length; }
   }
+  updateBoss(dt);
+  updateProjectiles(dt);
   // câmera
   const targetCamX = Math.max(0, P.x - 345 - (P.boostTimer > 0 ? 40 : 0));
   camX = lerp(camX, targetCamX, Math.min(1, dt * 7));
   const targetCamY = clamp(P.y - GROUND, -150, 40) * 0.42;
   camY = lerp(camY, targetCamY, Math.min(1, dt * 4));
 
-  if (P.x >= level.length) finishRace();
+  if (P.x >= level.length && !(isBossWorld() && B.active && !B.defeated)) finishRace();
 }
 function landOn(y, s) {
   if (P.y >= y) { P.y = y; }
@@ -1581,7 +2003,7 @@ function drawBackground() {
   sky.addColorStop(0, w.sky[0]); sky.addColorStop(0.55, w.sky[1]); sky.addColorStop(1, w.sky[2]);
   ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
 
-  const night = worldIdx === 2;
+  const night = !!w.night;
   // estrelas cintilantes
   for (let i = 0; i < 70; i++) {
     const sx = ((hash(i * 3 + worldIdx * 50) * 1600 - camX * 0.05) % 1400 + 1400) % 1400 - 60;
@@ -1592,7 +2014,7 @@ function drawBackground() {
   }
   ctx.globalAlpha = 1;
   // arco-íris
-  if (worldIdx >= 1) {
+  if (w.rainbow) {
     const rx = 1010 - (camX * 0.04 % 300), ry = 560;
     ["#ff5d5d", "#ffb300", "#ffe66d", "#37e08b", "#29b6ff", "#c084fc"].forEach((col, i) => {
       ctx.strokeStyle = col; ctx.globalAlpha = night ? 0.5 : 0.42; ctx.lineWidth = 17;
@@ -1644,7 +2066,67 @@ function drawBackground() {
 
   // castelo / loop ao longe
   const farOff = camX * 0.3;
-  if (worldIdx === 1) {
+  if (w.theme === "beach") {
+    const bx = ((1000 - farOff) % 2400 + 2400) % 2400 - 300;
+    // farol listrado + barquinho
+    rr(ctx, bx, 300, 64, 250, 8, "#ffffff");
+    rr(ctx, bx, 345, 64, 42, 4, "#e11d48"); rr(ctx, bx, 425, 64, 42, 4, "#e11d48");
+    rr(ctx, bx - 8, 272, 80, 34, 8, "#334155");
+    circ(ctx, bx + 32, 289, 13, "#ffe66d");
+    tri(ctx, bx + 210, 470, bx + 210, 380, bx + 285, 470, "#ffffff");
+    tri(ctx, bx + 198, 470, bx + 198, 405, bx + 140, 470, "#ffd21f");
+    rr(ctx, bx + 128, 470, 175, 30, 12, "#b5651d");
+  } else if (w.theme === "forest") {
+    const bx = ((1000 - farOff) % 2400 + 2400) % 2400 - 300;
+    // árvore gigante com casinha
+    rr(ctx, bx + 70, 330, 56, 230, 18, "#6b4423");
+    circ(ctx, bx + 98, 290, 105, "rgba(31,111,67,.85)");
+    circ(ctx, bx + 20, 340, 68, "rgba(46,139,87,.85)");
+    circ(ctx, bx + 180, 340, 72, "rgba(46,139,87,.85)");
+    rr(ctx, bx + 62, 400, 74, 62, 8, "#a8552f");
+    tri(ctx, bx + 52, 402, bx + 99, 362, bx + 146, 402, "#7c3aed");
+    rr(ctx, bx + 88, 422, 24, 40, 10, "#5b3413");
+    circ(ctx, bx + 72, 416, 7, "#ffe66d"); circ(ctx, bx + 128, 416, 7, "#ffe66d");
+  } else if (w.theme === "snow") {
+    const bx = ((1000 - farOff) % 2400 + 2400) % 2400 - 320;
+    // montanha nevada + iglu
+    tri(ctx, bx - 60, 560, bx + 150, 240, bx + 360, 560, "rgba(147,197,253,.8)");
+    tri(ctx, bx + 92, 330, bx + 150, 240, bx + 208, 330, "#ffffff");
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(bx + 470, 560, 82, Math.PI, 0); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(125,211,252,.8)"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(bx + 470, 560, 56, Math.PI, 0); ctx.stroke();
+    rr(ctx, bx + 448, 505, 44, 55, 20, "#7dd3fc");
+  } else if (w.theme === "volcano") {
+    const bx = ((1000 - farOff) % 2400 + 2400) % 2400 - 320;
+    // vulcão soltando fumacinha
+    tri(ctx, bx - 40, 560, bx + 170, 265, bx + 380, 560, "rgba(74,44,42,.92)");
+    ell(ctx, bx + 170, 272, 52, 15, "#ff7a1a");
+    ell(ctx, bx + 170, 272, 32, 9, "#ffd21f");
+    ctx.strokeStyle = "#ff7a1a"; ctx.lineWidth = 13; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(bx + 150, 285); ctx.quadraticCurveTo(bx + 120, 400, bx + 145, 545); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(bx + 198, 285); ctx.quadraticCurveTo(bx + 240, 390, bx + 215, 520); ctx.stroke();
+    for (let i = 0; i < 4; i++) {
+      const puffY = 235 - i * 42 - Math.sin(timeNow * 1.4 + i) * 6;
+      ctx.globalAlpha = 0.75 - i * 0.15;
+      circ(ctx, bx + 170 + Math.sin(timeNow + i * 2) * 14, puffY, 26 + i * 9, "#e2e8f0");
+    }
+    ctx.globalAlpha = 1;
+  } else if (w.theme === "boss") {
+    const bx = ((950 - farOff) % 2400 + 2400) % 2400 - 320;
+    // castelo sombrio do Rei Espinho
+    ctx.fillStyle = "rgba(26,12,54,.88)";
+    rr(ctx, bx, 320, 230, 240, 8, "rgba(26,12,54,.88)");
+    rr(ctx, bx - 70, 380, 80, 180, 8, "rgba(26,12,54,.85)");
+    rr(ctx, bx + 220, 380, 80, 180, 8, "rgba(26,12,54,.85)");
+    tri(ctx, bx - 14, 322, bx + 115, 205, bx + 244, 322, "rgba(150,16,52,.9)");
+    tri(ctx, bx - 80, 382, bx - 30, 290, bx + 20, 382, "rgba(150,16,52,.85)");
+    tri(ctx, bx + 210, 382, bx + 260, 290, bx + 310, 382, "rgba(150,16,52,.85)");
+    rr(ctx, bx + 82, 452, 66, 108, 30, "rgba(10,4,28,.95)");
+    circ(ctx, bx + 55, 395, 11, "#ffe66d"); circ(ctx, bx + 175, 395, 11, "#ffe66d");
+    circ(ctx, bx - 30, 440, 9, "#ffe66d"); circ(ctx, bx + 260, 440, 9, "#ffe66d");
+    drawStarShape(ctx, bx + 115, 300, 17, "#ffd21f");
+  } else if (w.theme === "mushroom") {
     const bx = ((900 - farOff) % 2400 + 2400) % 2400 - 300;
     ctx.fillStyle = "rgba(255,255,255,.55)";
     rr(ctx, bx, 330, 190, 220, 8, "rgba(255,255,255,.55)");
@@ -1654,7 +2136,7 @@ function drawBackground() {
     tri(ctx, bx - 62, 382, bx - 20, 308, bx + 22, 382, "rgba(225,29,72,.6)");
     tri(ctx, bx + 168, 382, bx + 210, 308, bx + 252, 382, "rgba(225,29,72,.6)");
     rr(ctx, bx + 72, 462, 46, 88, 20, "rgba(90,40,90,.55)");
-  } else if (worldIdx === 0) {
+  } else if (w.theme === "hill") {
     const lx = ((1150 - farOff) % 2600 + 2600) % 2600 - 260;
     ctx.strokeStyle = "rgba(178,102,32,.75)"; ctx.lineWidth = 30;
     ctx.beginPath(); ctx.arc(lx, 420, 128, 0, Math.PI * 2); ctx.stroke();
@@ -1673,7 +2155,51 @@ function drawBackground() {
     const x = i * spacing - off + hash(i * 17 + worldIdx * 91) * 130;
     const s = 0.8 + hash(i * 23) * 0.55;
     const gy = 622 - camY * 0.55;
-    if (worldIdx === 0) {
+    if (w.theme === "beach") {
+      // guarda-sol e conchinha
+      ctx.strokeStyle = "#8a5a2b"; ctx.lineWidth = 7 * s; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x + 14 * s, gy - 104 * s); ctx.stroke();
+      ctx.fillStyle = ["#ff5da2", "#29b6ff", "#ffd21f"][Math.abs(i) % 3];
+      ctx.beginPath(); ctx.arc(x + 14 * s, gy - 104 * s, 62 * s, Math.PI, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.85)";
+      ctx.beginPath(); ctx.arc(x + 14 * s, gy - 104 * s, 34 * s, Math.PI, 0); ctx.closePath(); ctx.fill();
+      ell(ctx, x - 52 * s, gy - 8 * s, 17 * s, 12 * s, "#ffb3ec");
+      ell(ctx, x + 58 * s, gy - 6 * s, 13 * s, 9 * s, "#fff");
+    } else if (w.theme === "forest") {
+      // arvorezinha fofa com maçãs
+      rr(ctx, x - 9 * s, gy - 78 * s, 18 * s, 78 * s, 7 * s, "#6b4423");
+      circ(ctx, x, gy - 118 * s, 52 * s, "#2e8b57");
+      circ(ctx, x - 40 * s, gy - 88 * s, 36 * s, "#37a864");
+      circ(ctx, x + 42 * s, gy - 90 * s, 38 * s, "#37a864");
+      circ(ctx, x - 22 * s, gy - 112 * s, 8 * s, "#e11d48");
+      circ(ctx, x + 18 * s, gy - 132 * s, 8 * s, "#e11d48");
+      circ(ctx, x + 34 * s, gy - 92 * s, 8 * s, "#e11d48");
+    } else if (w.theme === "snow") {
+      if (hash(i * 41) < 0.45) {
+        // bonequinho de neve
+        circ(ctx, x, gy - 26 * s, 30 * s, "#ffffff");
+        circ(ctx, x, gy - 72 * s, 21 * s, "#ffffff");
+        circ(ctx, x - 7 * s, gy - 76 * s, 3.2 * s, "#1a1a2e");
+        circ(ctx, x + 8 * s, gy - 76 * s, 3.2 * s, "#1a1a2e");
+        tri(ctx, x + 2 * s, gy - 70 * s, x + 30 * s, gy - 66 * s, x + 2 * s, gy - 63 * s, "#ff7a1a");
+        rr(ctx, x - 20 * s, gy - 58 * s, 42 * s, 10 * s, 5 * s, "#e11d48");
+        circ(ctx, x, gy - 34 * s, 4 * s, "#1a1a2e"); circ(ctx, x, gy - 18 * s, 4 * s, "#1a1a2e");
+      } else {
+        // pinheiro nevado
+        rr(ctx, x - 8 * s, gy - 34 * s, 16 * s, 34 * s, 6 * s, "#6b4423");
+        tri(ctx, x - 46 * s, gy - 26 * s, x, gy - 104 * s, x + 46 * s, gy - 26 * s, "#1f7a5c");
+        tri(ctx, x - 36 * s, gy - 70 * s, x, gy - 138 * s, x + 36 * s, gy - 70 * s, "#27a06e");
+        tri(ctx, x - 20 * s, gy - 122 * s, x, gy - 162 * s, x + 20 * s, gy - 122 * s, "#ffffff");
+      }
+    } else if (w.theme === "volcano" || w.theme === "boss") {
+      // rocha de lava / cristal sombrio
+      const cols = w.theme === "boss" ? ["#7c3aed", "#e11d48", "#4c1d95"] : ["#57534e", "#ff7a1a", "#44403c"];
+      for (let k = 0; k < 3; k++) {
+        const cx2 = x + (k - 1) * 32 * s, hh = (88 - k * 16) * s;
+        tri(ctx, cx2 - 19 * s, gy, cx2, gy - hh, cx2 + 19 * s, gy, cols[k]);
+      }
+      circ(ctx, x, gy - 14 * s, 6 * s, w.theme === "boss" ? "#ff5d7e" : "#ffd21f");
+    } else if (w.theme === "hill") {
       ctx.strokeStyle = "#8a5a2b"; ctx.lineWidth = 13 * s; ctx.lineCap = "round";
       ctx.beginPath(); ctx.moveTo(x, gy); ctx.quadraticCurveTo(x + 12 * s, gy - 70 * s, x + 30 * s, gy - 118 * s); ctx.stroke();
       ctx.strokeStyle = "#22b34d"; ctx.lineWidth = 9 * s;
@@ -1686,7 +2212,7 @@ function drawBackground() {
       }
       circ(ctx, x + 24 * s, gy - 112 * s, 8 * s, "#6b3410");
       circ(ctx, x + 38 * s, gy - 110 * s, 8 * s, "#6b3410");
-    } else if (worldIdx === 1) {
+    } else if (w.theme === "mushroom") {
       rr(ctx, x - 13 * s, gy - 62 * s, 26 * s, 62 * s, 10 * s, "#fff3e0");
       ell(ctx, x, gy - 66 * s, 52 * s, 32 * s, "#e52521");
       circ(ctx, x - 24 * s, gy - 78 * s, 10 * s, "#fff");
@@ -1740,7 +2266,10 @@ function drawWorld() {
     // florzinhas / brilhos
     for (let fx = Math.floor(Math.max(s.x, viewL) / 130); fx * 130 < Math.min(s.x + s.w, viewR); fx++) {
       const x = fx * 130 + hash(fx * 41 + worldIdx * 7) * 80;
-      if (worldIdx === 2) { circ(ctx, x, s.y - 12, 3.4, "#a5f3fc"); }
+      if (w.night) { circ(ctx, x, s.y - 12, 3.4, "#a5f3fc"); }
+      else if (w.theme === "snow") { circ(ctx, x, s.y - 11, 3.6, "#ffffff"); }
+      else if (w.theme === "volcano") { circ(ctx, x, s.y - 11, 3.6, "#ffb347"); }
+      else if (w.theme === "beach") { ell(ctx, x, s.y - 10, 7, 4.5, "#ffb3ec"); }
       else {
         circ(ctx, x, s.y - 13, 5, ["#ff5da2", "#fff", "#ffe66d"][fx % 3 < 0 ? 0 : Math.abs(fx) % 3]);
         circ(ctx, x, s.y - 13, 2.2, "#ffb300");
@@ -1752,7 +2281,7 @@ function drawWorld() {
     if (p.x + p.w < viewL || p.x > viewR) continue;
     const y = p.type === "cloud" ? p.baseY + Math.sin(timeNow * 1.6 + p.phase) * 12 : p.y;
     if (p.type === "cloud") {
-      const col = worldIdx === 2 ? "#a78bfa" : "#ffffff";
+      const col = w.night ? "#a78bfa" : "#ffffff";
       ell(ctx, p.x + p.w / 2, y + 14, p.w / 2, 24, col);
       ell(ctx, p.x + 34, y + 4, 36, 24, col);
       ell(ctx, p.x + p.w - 34, y + 4, 38, 25, col);
@@ -1763,6 +2292,12 @@ function drawWorld() {
       for (let bx = p.x + 46; bx < p.x + p.w; bx += 46) { ctx.beginPath(); ctx.moveTo(bx, y + 3); ctx.lineTo(bx, y + 31); ctx.stroke(); }
       ctx.beginPath(); ctx.moveTo(p.x + 4, y + 17); ctx.lineTo(p.x + p.w - 4, y + 17); ctx.stroke();
       rr(ctx, p.x, y, p.w, 8, 4, "#e8793a");
+    } else if (p.type === "rock") {
+      rr(ctx, p.x, y, p.w, 32, 12, "#57534e");
+      rr(ctx, p.x, y, p.w, 13, 7, "#ff7a1a");
+      rr(ctx, p.x, y, p.w, 6, 3, "#ffd21f");
+      for (let cx = p.x + 26; cx < p.x + p.w - 12; cx += 52)
+        tri(ctx, cx - 10, y + 32, cx, y + 54, cx + 10, y + 32, "#44403c");
     } else if (p.type === "crystal") {
       rr(ctx, p.x, y, p.w, 30, 13, "#7c5cd6");
       rr(ctx, p.x, y, p.w, 13, 7, "#2dd4bf");
@@ -1918,8 +2453,45 @@ function drawWorld() {
     ctx.font = "800 21px 'Baloo 2', sans-serif"; ctx.textAlign = "center";
     ctx.fillStyle = "#fff";
     ctx.shadowColor = "rgba(60,0,120,.8)"; ctx.shadowBlur = 8;
-    ctx.fillText("🧠 CÉREBRO", b.x, b.y + bobY - 58);
+    ctx.fillText("⭐ PERGUNTA", b.x, b.y + bobY - 58);
     ctx.shadowBlur = 0;
+  }
+  // ovo brilhante da personagem secreta
+  const cap = level.secretCapsule;
+  if (cap && !cap.taken && cap.x > viewL && cap.x < viewR) {
+    const bobY = Math.sin(timeNow * 3 + cap.x) * 10;
+    const glow = ctx.createRadialGradient(cap.x, cap.y + bobY, 6, cap.x, cap.y + bobY, 95);
+    glow.addColorStop(0, "rgba(255,120,200,.95)"); glow.addColorStop(1, "rgba(255,120,200,0)");
+    ctx.fillStyle = glow; ctx.fillRect(cap.x - 97, cap.y + bobY - 97, 194, 194);
+    ctx.save(); ctx.translate(cap.x, cap.y + bobY); ctx.rotate(Math.sin(timeNow * 2.6) * 0.13);
+    ell(ctx, 0, 0, 34, 44, "#ffffff");
+    ell(ctx, 0, 0, 34, 44, "rgba(255,93,162,.16)");
+    circ(ctx, -13, -18, 9, "#ff5da2"); circ(ctx, 14, -6, 11, "#29b6ff");
+    circ(ctx, -8, 16, 10, "#ffd21f"); circ(ctx, 15, 24, 7, "#37e08b");
+    drawStarShape(ctx, 0, -2, 15, "#ffd21f");
+    ctx.fillStyle = "#7c2d6e"; ctx.font = "800 24px 'Baloo 2', sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", 0, 0);
+    ctx.restore();
+    ctx.font = "800 21px 'Baloo 2', sans-serif"; ctx.textAlign = "center";
+    ctx.fillStyle = "#fff"; ctx.shadowColor = "rgba(90,0,70,.85)"; ctx.shadowBlur = 8;
+    ctx.fillText("⭐ SEGREDO!", cap.x, cap.y + bobY - 66);
+    ctx.shadowBlur = 0;
+    if (Math.random() < 0.25)
+      particles.push({ x: cap.x + (Math.random() - .5) * 80, y: cap.y + bobY - 30, vx: 0, vy: -46, life: .7, maxLife: .7, size: 6, color: ["#ff5da2", "#ffd21f", "#29b6ff"][Math.floor(Math.random() * 3)], grav: 0, shape: "star", rot: 0 });
+  }
+  // bolas de espinhos do chefão
+  for (const pr of projectiles) {
+    if (pr.x < viewL || pr.x > viewR) continue;
+    ctx.save(); ctx.translate(pr.x, pr.y); ctx.rotate(pr.rot);
+    for (let i = 0; i < 10; i++) {
+      const a = i / 10 * Math.PI * 2;
+      tri(ctx, Math.cos(a - .18) * 20, Math.sin(a - .18) * 20, Math.cos(a) * 34, Math.sin(a) * 34, Math.cos(a + .18) * 20, Math.sin(a + .18) * 20, "#94a3b8");
+    }
+    circ(ctx, 0, 0, 24, "#334155");
+    circ(ctx, -7, -5, 4, "#ff5d7e"); circ(ctx, 8, -5, 4, "#ff5d7e");
+    ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 3.4;
+    ctx.beginPath(); ctx.arc(0, 10, 8, Math.PI + .5, -.5); ctx.stroke();
+    ctx.restore();
   }
   // inimigos
   for (const e of level.enemies) {
@@ -1977,6 +2549,87 @@ function drawFinishArch() {
   ctx.fillStyle = "rgba(255,255,255,.9)";
   for (let i = 0; i < 4; i++) if (i % 2 === 0) ctx.fillRect(fx - 8, GROUND - 6 + i * 0, 16, 6);
   ctx.fillStyle = "#1a1a2e"; ctx.fillRect(fx - 8, GROUND - 6, 16, 3);
+}
+function drawBoss() {
+  if (!B.active) return;
+  if (B.defeated && B.deadTimer > 1.7) return;
+  const bob = B.defeated ? 0 : Math.sin(timeNow * 3.1) * 9;
+  const shakeX = B.mode === "telegraph" ? (Math.random() - .5) * 9 : 0;
+  ctx.save();
+  ctx.translate(B.x + shakeX, B.y + bob);
+  if (B.defeated) ctx.rotate(B.rot);
+  const flash = B.flash > 0 && Math.floor(timeNow * 18) % 2 === 0;
+  const body = flash ? "#ffffff" : "#4c1d95";
+  const bodyDark = flash ? "#fda4af" : "#33135e";
+  // capa vermelha
+  tri(ctx, -38, -30, -118, 58 + Math.sin(timeNow * 5) * 9, -20, 66, "#b91c1c");
+  tri(ctx, -30, -44, -96, 30, -14, 52, "#e11d48");
+  // espinhos
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * Math.PI * 2 + 0.26;
+    if (a > Math.PI * 1.72 && a < Math.PI * 2.28) continue; // espaço da coroa
+    tri(ctx, Math.cos(a - .13) * 62, Math.sin(a - .13) * 62, Math.cos(a) * 92, Math.sin(a) * 92, Math.cos(a + .13) * 62, Math.sin(a + .13) * 62, flash ? "#fff" : "#cbd5e1");
+  }
+  // corpo redondo
+  circ(ctx, 0, 0, 68, body);
+  ell(ctx, 8, 26, 44, 36, bodyDark);
+  ell(ctx, -26, -34, 24, 15, "rgba(255,255,255,.28)", -0.6);
+  // ponto fraco: estrela brilhante na barriga
+  const vuln = B.mode === "vulnerable" && !B.defeated;
+  if (vuln) {
+    const pulse = 1 + Math.sin(timeNow * 11) * 0.16;
+    const glow = ctx.createRadialGradient(4, 30, 4, 4, 30, 58);
+    glow.addColorStop(0, "rgba(255,230,110,.95)"); glow.addColorStop(1, "rgba(255,230,110,0)");
+    ctx.fillStyle = glow; ctx.fillRect(-56, -30, 120, 120);
+    drawStarShape(ctx, 4, 30, 27 * pulse, "#ffd21f");
+    drawStarShape(ctx, 4, 30, 18 * pulse, "#fff3a0");
+  } else {
+    drawStarShape(ctx, 4, 30, 17, "#8b5cf6");
+  }
+  // rosto zangado (ou tonto)
+  if (vuln || B.defeated) {
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 5; ctx.lineCap = "round";
+    [[-24, -22], [24, -22]].forEach(([ex, ey]) => {
+      ctx.beginPath();
+      ctx.moveTo(ex - 8, ey - 8); ctx.lineTo(ex + 8, ey + 8);
+      ctx.moveTo(ex + 8, ey - 8); ctx.lineTo(ex - 8, ey + 8);
+      ctx.stroke();
+    });
+    ell(ctx, 0, 2, 13, 9, "#1a1a2e");
+    for (let i = 0; i < 3; i++) {
+      const a = timeNow * 4 + i * 2.1;
+      drawStarShape(ctx, Math.cos(a) * 44, -72 + Math.sin(a) * 9, 9, "#ffd21f");
+    }
+  } else {
+    ell(ctx, -24, -20, 14, 17, "#fff"); ell(ctx, 24, -20, 14, 17, "#fff");
+    circ(ctx, -27, -16, 6, "#e11d48"); circ(ctx, 21, -16, 6, "#e11d48");
+    circ(ctx, -27, -16, 2.8, "#1a1a2e"); circ(ctx, 21, -16, 2.8, "#1a1a2e");
+    ctx.strokeStyle = "#1a1a2e"; ctx.lineWidth = 7; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(-40, -44); ctx.lineTo(-10, -33); ctx.moveTo(40, -44); ctx.lineTo(10, -33); ctx.stroke();
+    // bigodão e boca de dentes
+    ell(ctx, -18, 4, 24, 10, "#1a1a2e", 0.25); ell(ctx, 18, 4, 24, 10, "#1a1a2e", -0.25);
+    rr(ctx, -24, 12, 48, 15, 7, "#7f1d1d");
+    tri(ctx, -16, 13, -8, 13, -12, 24, "#fff"); tri(ctx, 8, 13, 16, 13, 12, 24, "#fff");
+  }
+  // coroa de rei
+  tri(ctx, -34, -66, -30, -96, -14, -72, "#ffb300");
+  tri(ctx, -13, -72, 0, -104, 13, -72, "#ffd21f");
+  tri(ctx, 14, -72, 30, -96, 34, -66, "#ffb300");
+  rr(ctx, -36, -72, 72, 15, 6, "#f59e0b");
+  circ(ctx, -18, -64, 5, "#e11d48"); circ(ctx, 0, -64, 6, "#29b6ff"); circ(ctx, 18, -64, 5, "#37e08b");
+  // bracinhos com luvas
+  const wave = Math.sin(timeNow * 6) * 8;
+  rr(ctx, -78, 6 + wave * .4, 34, 15, 7, bodyDark);
+  circ(ctx, -82, 12 + wave * .4, 14, "#fff");
+  rr(ctx, 46, -16 - wave * .4, 34, 15, 7, bodyDark);
+  circ(ctx, 84, -10 - wave * .4, 14, "#fff");
+  ctx.restore();
+  if (B.mode === "telegraph" && !B.defeated) {
+    ctx.font = "800 44px 'Baloo 2', sans-serif"; ctx.textAlign = "center";
+    ctx.fillStyle = "#ffe66d"; ctx.shadowColor = "rgba(90,0,30,.9)"; ctx.shadowBlur = 10;
+    ctx.fillText("!", B.x, B.y - 128);
+    ctx.shadowBlur = 0;
+  }
 }
 function drawEnemy(e) {
   const squashY = e.dead ? Math.max(0.18, e.squash / 0.45) : 1;
@@ -2039,9 +2692,10 @@ function render() {
   ctx.save();
   ctx.translate(-camX + shX, -camY + shY);
   drawWorld();
+  drawBoss();
 
   // rival na pista fantasma (um pouquinho atrás)
-  if (state !== "menu") {
+  if (state !== "menu" && !isBossWorld()) {
     const rel = clamp((G.rivalX - P.x) * 0.82, -560, 820);
     const rx = P.x + rel, ry = GROUND - 30;
     ctx.globalAlpha = 0.34;
@@ -2077,18 +2731,19 @@ function render() {
     ctx.translate(P.x, P.y);
     ctx.scale(1 + P.squash * 0.35, 1 - P.squash * 0.3);
     ctx.translate(-P.x, -P.y);
-    const flip = (!P.grounded && P.jumps >= 2 && hero().id !== "tails" && hero().id !== "knuckles" && P.vy < 260)
+    const flip = (!P.grounded && P.jumps >= 2 && heroId() !== "tails" && heroId() !== "knuckles" && heroId() !== "lumi" && P.vy < 260)
       ? clamp((260 - P.vy) / 900, 0, 1) * Math.PI * 2 * 0.82 : 0;
-    drawHero(ctx, hero().id, P.x, P.y, 1, P.phase, {
+    drawHero(ctx, heroId(), P.x, P.y, 1, P.phase, {
       air: !P.grounded, sliding: P.sliding > 0 && P.grounded,
-      flying: hero().id === "tails" && !P.grounded && P.jumpHeld && P.jumps >= 2,
+      flying: heroId() === "tails" && !P.grounded && P.jumpHeld && P.jumps >= 2,
       flip: flip || undefined,
     });
     ctx.restore();
     ctx.font = "800 21px 'Baloo 2', sans-serif"; ctx.textAlign = "center";
     ctx.fillStyle = "#ffe66d";
     ctx.shadowColor = "rgba(60,20,0,.9)"; ctx.shadowBlur = 8;
-    if (state === "countdown" || state === "playing") ctx.fillText("▼ JOÃO", P.x + 4, P.y - 118);
+    if (state === "countdown" || state === "playing")
+      ctx.fillText(G.secretActive ? "▼ ⭐ LUMI" : "▼ JOÃO", P.x + 4, P.y - 118);
     ctx.shadowBlur = 0;
   }
 
@@ -2111,7 +2766,7 @@ function render() {
   ctx.restore();
 
   // linhas de velocidade
-  if ((P.boostTimer > 0 || P.powerTimer > 0) && state === "playing") {
+  if ((P.boostTimer > 0 || P.powerTimer > 0 || G.secretActive) && state === "playing") {
     ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 4; ctx.lineCap = "round";
     for (let i = 0; i < 12; i++) {
       const y = hash(i * 53 + Math.floor(timeNow * 9)) * H;
@@ -2220,7 +2875,7 @@ function buildMenu() {
   worldsEl.innerHTML = "";
   WORLDS.forEach((w, i) => {
     const b = document.createElement("button");
-    b.className = "world-pill" + (i === worldIdx ? " selected" : "");
+    b.className = "world-pill" + (w.boss ? " boss" : "") + (i === worldIdx ? " selected" : "");
     b.innerHTML = '<span class="dot" style="background:' + w.dot + '"></span>' + (i + 1) + " · " + w.short;
     b.setAttribute("aria-label", "Mundo " + (i + 1) + ": " + w.name);
     b.addEventListener("click", () => {
@@ -2254,10 +2909,23 @@ $("btnRestart").addEventListener("click", startRace);
 $("btnRetry").addEventListener("click", startRace);
 $("btnAgain").addEventListener("click", startRace);
 $("btnNext").addEventListener("click", () => {
-  worldIdx = worldIdx < 2 ? worldIdx + 1 : 2;
+  worldIdx = worldIdx < WORLDS.length - 1 ? worldIdx + 1 : WORLDS.length - 1;
   buildMenu();
   startRace();
 });
+$("secretHint").addEventListener("click", () => {
+  AudioFX.init();
+  AudioFX.star();
+  toast("⭐ Pista: acha o ovo brilhante no meio da corrida… ou toca 3× no PODER! 🥚", 3200);
+});
+$("btnSecretGo").addEventListener("click", () => {
+  if (state !== "secret") return;
+  state = "playing"; showOverlay(null);
+  P.boostTimer = Math.max(P.boostTimer, 2.2);
+  P.invincible = Math.max(P.invincible, 2.2);
+  toast("🌈 Segura PULAR pra voar, João!", 2000);
+});
+$("btnSpeak").addEventListener("click", () => { AudioFX.init(); speakText(currentSpeak); });
 $("btnMenuPause").addEventListener("click", toMenu);
 $("btnMenuFinish").addEventListener("click", toMenu);
 $("btnMenuOver").addEventListener("click", toMenu);
@@ -2266,6 +2934,7 @@ $("btnMute").addEventListener("click", () => {
   AudioFX.muted = !AudioFX.muted;
   if (AudioFX.master) AudioFX.master.gain.value = AudioFX.muted ? 0 : 0.9;
   $("btnMute").textContent = AudioFX.muted ? "🔇" : "🔊";
+  if (AudioFX.muted && "speechSynthesis" in window) speechSynthesis.cancel();
 });
 
 /* ---------------- Tela cheia ---------------- */
@@ -2330,6 +2999,8 @@ window.addEventListener("keydown", e => {
   } else if (e.code === "ArrowDown" || e.code === "KeyS") pressSlide();
   else if (e.code === "KeyX" || e.code === "Enter" || e.code === "ShiftLeft") {
     if (state === "menu") startRace(); else pressPower();
+  } else if (e.code === "KeyL") {
+    if (state === "playing" && !G.secretActive && P.x > level.length * 0.3) activateSecret();
   } else if (e.code === "KeyF") {
     toggleFullscreen();
   } else if (e.code === "KeyP" || e.code === "Escape") {
@@ -2351,7 +3022,10 @@ toMenu();
 requestAnimationFrame(loop);
 window.JOAO_TURBO = {
   get state() { return state; },
-  get hero() { return hero().name; },
+  get hero() { return G.secretActive ? "Lumi (secreta)" : hero().name; },
+  get secret() { return G.secretActive; },
+  get bossHp() { return isBossWorld() ? B.hp : null; },
+  get worlds() { return WORLDS.map(w => w.name); },
   get world() { return WORLDS[worldIdx].name; },
   get progress() { return level ? Math.round(P.x / level.length * 100) : 0; },
   get score() { return G.score; },
