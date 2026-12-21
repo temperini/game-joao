@@ -681,6 +681,169 @@
   .meta-rank .row { padding: .32cqw 1cqw; margin-top: .4cqw; font-size: 1.55cqw; border-width: 2px; }
   .meta-empty { font-size: 1.48cqw; }
 
+  /* Jogar na Smart TV: botão no menu + painel de transmissão.
+     O painel é largo e em duas colunas pra caber inteiro na
+     paisagem do celular, com o Voltar sempre visível. */
+  #btnTvMenu { font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.5cqw; color:#fff; white-space:nowrap;
+    background:linear-gradient(180deg,#38bdf8,#2563eb); border:2px solid #fff; border-radius:999px; padding:.4cqw 1.4cqw;
+    box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 18px rgba(56,189,248,.65); text-shadow:0 2px 0 rgba(0,0,0,.22); }
+  #btnTvMenu:active { transform:scale(.94); }
+  #tvCard { width:min(94cqw,1300px); border-color:#38bdf8;
+    box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 50px rgba(56,189,248,.55); }
+  #tvCard h2 { font-size:3.4cqw; }
+  .tv-sub { font-size:1.62cqw !important; }
+  .tv-cols { display:grid; grid-template-columns:1.18fr .82fr; gap:1.8cqw; margin-top:.8cqw; text-align:left; }
+  .tv-cols h3 { margin:0 0 .55cqw; font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.9cqw; color:#1d4ed8; line-height:1.15; }
+  .tv-cols h3 span { color:#9778c4; font-size:1.42cqw; }
+  .tv-steps { list-style:none; margin:0; padding:0; display:grid; gap:.45cqw; }
+  .tv-steps li { display:flex; gap:.8cqw; align-items:flex-start; background:#fff; border:2px solid #dbeafe;
+    border-radius:1.1cqw; padding:.5cqw .9cqw; font-size:1.58cqw; font-weight:800; color:#33135e; line-height:1.3; }
+  .tv-num { flex:none; width:2.7cqw; height:2.7cqw; border-radius:50%; display:grid; place-items:center;
+    font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.7cqw; color:#fff;
+    background:linear-gradient(180deg,#fb7185,#e11d48); border:2px solid #fff;
+    box-shadow:0 4px 12px rgba(0,0,0,.28); text-shadow:0 2px 0 rgba(0,0,0,.22); }
+  .tv-note, .tv-warn, .tv-status { margin:.6cqw 0 0; font-size:1.48cqw; font-weight:800; line-height:1.32; border-radius:1.1cqw; padding:.5cqw .9cqw; }
+  .tv-note { color:#4c1d95; background:#ede9fe; border:2px solid #c084fc; }
+  .tv-warn { color:#7c2d12; background:#ffedd5; border:2px dashed #ff8a00; }
+  .tv-status { color:#155e75; background:#ecfeff; border:2px solid #67e8f9; }
+  .tv-action { display:block; width:100%; font-size:1.95cqw; padding:.55cqw 1.4cqw; margin-top:.55cqw; }
+  .tv-action:disabled { opacity:.65; cursor:wait; }
+  #tvCard .btn-row { margin-top:.9cqw; }
+  .tv-pad { display:flex; align-items:center; gap:1.4cqw; margin-top:.85cqw; text-align:left;
+    background:linear-gradient(90deg,#1e1060,#4c1d95 55%,#831843); color:#fff;
+    border:2px solid #67e8f9; border-radius:1.4cqw; padding:.65cqw 1.2cqw;
+    box-shadow:0 10px 26px rgba(20,0,70,.4),0 0 22px rgba(103,232,249,.45); }
+  .tv-pad strong { display:block; font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.95cqw; line-height:1.1; }
+  .tv-pad span { display:block; font-size:1.42cqw; font-weight:800; line-height:1.3; color:#e9d5ff; }
+  #btnPadPanel { flex:none; font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.95cqw; color:#fff;
+    background:linear-gradient(180deg,#4ade80,#16a34a); border:.35cqw solid #fff; border-radius:999px;
+    padding:.5cqw 2.2cqw; box-shadow:0 .55cqw 0 rgba(0,0,0,.35),0 0 24px rgba(74,222,128,.7);
+    text-shadow:0 2px 0 rgba(0,0,0,.22); white-space:nowrap; }
+  #btnPadPanel[aria-pressed="true"] { background:linear-gradient(180deg,#fb7185,#e11d48); box-shadow:0 .55cqw 0 rgba(0,0,0,.35),0 0 24px rgba(251,113,133,.75); }
+  #btnPadPanel:active { transform:translateY(.35cqw); }
+  /* Painel da TV compacto: cabe inteiro na paisagem, sem rolar
+     e sem cortar a faixa do controle nem o Voltar */
+  #tvCard { padding:1cqw 2.2cqw 1.15cqw; }
+  #tvCard h2 { font-size:3.05cqw; }
+  .tv-sub { font-size:1.48cqw !important; margin-top:.25cqw; }
+  .tv-cols { margin-top:.6cqw; gap:1.6cqw; }
+  .tv-cols h3 { font-size:1.72cqw; margin-bottom:.45cqw; }
+  .tv-cols h3 span { font-size:1.3cqw; }
+  .tv-steps { gap:.38cqw; }
+  .tv-steps li { font-size:1.44cqw; padding:.42cqw .8cqw; line-height:1.26; }
+  .tv-num { width:2.35cqw; height:2.35cqw; font-size:1.5cqw; }
+  .tv-note, .tv-warn, .tv-status { font-size:1.34cqw; padding:.44cqw .8cqw; margin-top:.5cqw; line-height:1.28; }
+  .tv-action { font-size:1.78cqw; padding:.46cqw 1.2cqw; margin-top:.45cqw; }
+  .tv-pad { margin-top:.65cqw; padding:.55cqw 1.1cqw; }
+  .tv-pad strong { font-size:1.72cqw; }
+  .tv-pad span { font-size:1.3cqw; line-height:1.26; }
+  #btnPadPanel { font-size:1.78cqw; padding:.44cqw 1.9cqw; }
+  #tvCard .btn-row { margin-top:.7cqw; }
+  /* Com o painel aberto, os botões do canto saem da frente */
+  body.tv-open #audioBtns, body.tv-open #btnFullscreen, body.tv-open #btnPadToggle { display:none; }
+
+  /* ============================================================
+     MODO CONTROLE TV 🎮 — joypad neon nas laterais.
+     No espelhamento a TV mostra a mesma tela do celular, então
+     o jogo NÃO some daqui: a corrida encolhe pro centro (inteira,
+     sem nada escondido atrás dos grips) e as laterais viram um
+     controle de videogame, com botões bem maiores e espaçados.
+     ============================================================ */
+  #game { transition:transform .35s ease, border-radius .35s ease; }
+  .grip { position:absolute; top:0; bottom:0; width:16.5cqw; z-index:17; display:none;
+    pointer-events:none; overflow:hidden; }
+  body.in-game.pad-mode .grip { display:block; }
+  #gripL { left:0; border-radius:0 3.4cqw 3.4cqw 0;
+    background:
+      radial-gradient(10cqw 16cqw at 30% 18%, rgba(56,189,248,.4), transparent 65%),
+      linear-gradient(105deg,#160b45,#3b1470 55%,#12083c);
+    box-shadow:inset -.45cqw 0 0 rgba(103,232,249,.8), inset -1.6cqw 0 2.6cqw rgba(0,0,0,.5), 1.6cqw 0 3.4cqw rgba(0,0,0,.4); }
+  #gripR { right:0; border-radius:3.4cqw 0 0 3.4cqw;
+    background:
+      radial-gradient(10cqw 16cqw at 70% 18%, rgba(255,93,162,.38), transparent 65%),
+      linear-gradient(255deg,#160b45,#581c87 55%,#12083c);
+    box-shadow:inset .45cqw 0 0 rgba(255,179,236,.8), inset 1.6cqw 0 2.6cqw rgba(0,0,0,.5), -1.6cqw 0 3.4cqw rgba(0,0,0,.4); }
+  .grip::after { content:""; position:absolute; left:12%; right:12%; bottom:1cqw; height:5.2cqw; opacity:.35;
+    background:repeating-linear-gradient(115deg, rgba(255,255,255,.5) 0 .32cqw, transparent .32cqw .95cqw);
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000); mask-image:linear-gradient(180deg,transparent,#000); }
+  .grip-brand { position:absolute; top:1.5cqw; left:0; right:0; text-align:center;
+    font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.85cqw; line-height:1.02; letter-spacing:.06em;
+    color:#fff; text-shadow:0 0 14px rgba(103,232,249,.9),0 3px 0 rgba(0,0,0,.45); }
+  .grip-brand span { display:block; font-size:2.35cqw;
+    background:linear-gradient(180deg,#fff7ae,#ffd21f 50%,#ff8a00);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 2px 0 rgba(185,28,28,.85)) drop-shadow(0 0 12px rgba(255,190,0,.55)); }
+  .grip-leds { position:absolute; top:7.6cqw; left:0; right:0; display:flex; justify-content:center; gap:.75cqw; }
+  .grip-leds i { width:.85cqw; height:.85cqw; border-radius:50%; background:#37e08b; box-shadow:0 0 12px #37e08b; }
+  .grip-leds i:nth-child(2) { background:#ffd21f; box-shadow:0 0 12px #ffd21f; }
+  .grip-leds i:nth-child(3) { background:#ff5da2; box-shadow:0 0 12px #ff5da2; }
+  .grip-deco { position:absolute; top:11cqw; left:0; right:0; text-align:center; font-size:5.2cqw; line-height:1;
+    color:rgba(255,210,31,.5); text-shadow:0 0 26px rgba(255,210,31,.65); }
+  #gripR .grip-deco { color:rgba(255,179,236,.55); text-shadow:0 0 26px rgba(255,93,162,.7); }
+  .grip-hint { position:absolute; left:.8cqw; right:.8cqw; bottom:18.7cqw; text-align:center;
+    font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.32cqw; line-height:1.25; color:#ffeec2;
+    text-shadow:0 2px 6px rgba(0,0,0,.7); }
+  .grip-foot { position:absolute; left:0; right:0; bottom:.55cqw; text-align:center;
+    font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.12cqw; letter-spacing:.22em; color:rgba(255,255,255,.72); }
+  /* No grip direito o topo é do botão de desligar o controle */
+  #gripR .grip-brand { top:5.9cqw; font-size:1.45cqw; }
+  #gripR .grip-brand span { font-size:1.85cqw; }
+  #gripR .grip-leds { top:11.3cqw; }
+  #gripR .grip-deco { top:14.6cqw; }
+  body.in-game.pad-mode #stage { background:
+      radial-gradient(70cqw 34cqw at 50% -6%, rgba(124,58,237,.55), transparent 65%),
+      linear-gradient(165deg,#12083c,#2a0a5e 55%,#0b1038); }
+  body.in-game.pad-mode #game { transform:scale(.67); border-radius:1.7cqw;
+    box-shadow:0 0 0 .35cqw rgba(103,232,249,.65),0 0 46px rgba(56,189,248,.55),0 26px 60px rgba(0,0,0,.6); }
+  /* HUD mínimo no controle: corações, anéis/moedas, pontos e pausa */
+  body.in-game.pad-mode #hud { padding:1.05cqw 17.9cqw; justify-content:center; gap:.9cqw; }
+  body.in-game.pad-mode #racebar,
+  body.in-game.pad-mode #audioBtns, body.in-game.pad-mode #btnFullscreen { display:none; }
+  /* O recorde em tempo real continua visível, entre os grips */
+  body.in-game.pad-mode #ghostBar { top:5cqw; width:46cqw; }
+  body.in-game.pad-mode.boss-world #ghostBar { top:14.4cqw; }
+  body.in-game.pad-mode #ghostLabel { font-size:1.35cqw; }
+  body.in-game.pad-mode .hud-pill { font-size:1.55cqw; padding:.4cqw 1cqw; }
+  body.in-game.pad-mode .hud-btn { width:3.3cqw; height:3.3cqw; font-size:1.65cqw; }
+  body.in-game.pad-mode #toast { top:9.9cqw; }
+  body.in-game.pad-mode.boss-world #toast { top:13.6cqw; }
+  body.in-game.pad-mode #bossBar { top:9.9cqw; font-size:1.9cqw; }
+  body.in-game.pad-mode #combo { top:10.3cqw; right:18.2cqw; }
+  body.in-game.pad-mode #versus { top:9.9cqw; }
+  /* Botões do joypad: bem maiores e mais espaçados */
+  .pad-badge { display:none; }
+  body.in-game.pad-mode .pad-badge { display:grid; place-items:center; position:absolute; top:-.7cqw; right:-.7cqw;
+    width:3.6cqw; height:3.6cqw; border-radius:50%; z-index:2;
+    font-family:"Baloo 2",sans-serif; font-weight:800; font-size:2cqw; color:#5b2a00;
+    background:radial-gradient(circle at 35% 30%,#fff7ae,#ffd21f 60%,#ff8a00);
+    border:.32cqw solid #fff; box-shadow:0 6px 16px rgba(0,0,0,.45),0 0 20px rgba(255,210,31,.85); }
+  body.in-game.pad-mode .ctl { border-width:.55cqw; }
+  body.in-game.pad-mode .ctl .arrow { font-size:4.7cqw; }
+  body.in-game.pad-mode .ctl .lbl { font-size:1.72cqw; letter-spacing:.1em; }
+  body.in-game.pad-mode #btnSlide { left:1.5cqw; bottom:3.1cqw; width:13.5cqw; height:13.5cqw;
+    box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 -10px 0 rgba(0,0,0,.2),0 0 34px rgba(56,189,248,.75); }
+  body.in-game.pad-mode #btnPower { left:3cqw; right:auto; bottom:18.3cqw; width:10.5cqw; height:10.5cqw;
+    box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 30px rgba(192,132,252,.8); }
+  body.in-game.pad-mode #btnPower .arrow { font-size:3.6cqw; }
+  body.in-game.pad-mode #btnJump { right:.75cqw; bottom:2.7cqw; width:15cqw; height:15cqw;
+    box-shadow:0 16px 38px rgba(0,0,0,.55),inset 0 -12px 0 rgba(0,0,0,.2),0 0 42px rgba(244,63,94,.85); }
+  body.in-game.pad-mode #btnJump .arrow { font-size:5.6cqw; }
+  body.in-game.pad-mode #btnJump .lbl { font-size:2.05cqw; }
+  /* Liga/desliga durante a corrida, sem sair dela */
+  #btnPadToggle { position:absolute; top:14.7cqw; right:1.8cqw; z-index:43; display:none;
+    align-items:center; gap:.5cqw; min-height:0; height:3.6cqw; padding:0 1.15cqw; border-radius:999px;
+    border:2px solid rgba(255,255,255,.65); color:#fff;
+    background:linear-gradient(180deg,rgba(22,101,52,.9),rgba(20,83,45,.9));
+    font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.62cqw; line-height:1;
+    backdrop-filter:blur(6px); box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 20px rgba(74,222,128,.5);
+    white-space:nowrap; text-shadow:0 2px 0 rgba(0,0,0,.3); }
+  body.in-game #btnPadToggle { display:flex; }
+  #btnPadToggle:active { transform:scale(.94); filter:brightness(1.25); }
+  body.in-game.pad-mode #btnPadToggle { top:1.15cqw; right:1.35cqw; font-size:1.5cqw;
+    background:linear-gradient(180deg,rgba(190,18,60,.92),rgba(136,19,55,.92));
+    box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 20px rgba(251,113,133,.65); }
+  @media (prefers-reduced-motion: reduce) { #game { transition:none; } }
+
   /* Menu: um respiro a mais pra nunca encostar nas bordas */
   #menu { padding: 1.3cqw 3cqw 1.3cqw; }
   h1.title { font-size: 6.9cqw; }
@@ -716,10 +879,25 @@
     <button id="btnTrack" aria-label="Trocar a trilha sonora. Atual: Relaxar" title="Trocar a trilha sonora (T)"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="trackName">🌿 Relaxar</span></button>
   </div>
 
+  <div class="grip" id="gripL" aria-hidden="true">
+    <div class="grip-brand">JOÃO<span>TURBO</span></div>
+    <div class="grip-leds"><i></i><i></i><i></i></div>
+    <div class="grip-deco">◎</div>
+    <div class="grip-foot">★ CONTROLE ★</div>
+  </div>
+  <div class="grip" id="gripR" aria-hidden="true">
+    <div class="grip-brand">JOÃO<span>TURBO</span></div>
+    <div class="grip-leds"><i></i><i></i><i></i></div>
+    <div class="grip-deco">★</div>
+    <div class="grip-hint">PULAR 2× = ESPECIAL 🚀</div>
+    <div class="grip-foot">📺 MODO TV</div>
+  </div>
+  <button id="btnPadToggle" aria-pressed="false" aria-label="Ligar o Modo Controle TV, controle de videogame nas laterais" title="Modo Controle TV (G)">🎮 Controle</button>
+
   <div id="controls">
-    <button class="ctl" id="btnSlide" aria-label="Deslizar"><span class="arrow">⬇</span><span class="lbl">DESLIZAR</span></button>
+    <button class="ctl" id="btnSlide" aria-label="Deslizar"><span class="pad-badge" aria-hidden="true">B</span><span class="arrow">⬇</span><span class="lbl">DESLIZAR</span></button>
     <button class="ctl" id="btnPower" aria-label="Usar o poder"><span class="inner"><span class="arrow">★</span><span class="lbl">PODER</span></span></button>
-    <button class="ctl" id="btnJump" aria-label="Pular"><span class="arrow">⬆</span><span class="lbl">PULAR</span></button>
+    <button class="ctl" id="btnJump" aria-label="Pular. Tocar duas vezes solta o especial"><span class="pad-badge" aria-hidden="true">A</span><span class="arrow">⬆</span><span class="lbl">PULAR</span></button>
   </div>
 
   <div class="overlay show" id="menu">
@@ -727,7 +905,7 @@
     <div class="badge">★ UMA AVENTURA FEITA PARA O JOÃO ★</div>
     <h1 class="title">JOÃO <span class="turbo">TURBO</span></h1>
     <p class="subtitle">A Corrida de <span class="r">Anéis</span> e <span class="c">Moedas</span></p>
-    <div id="menuMeta"><div class="meta-pill" id="menuRecord">🏆 Recorde: —</div><div class="meta-pill" id="menuStars">⭐ Missões: 0</div><button id="btnMeta">🏅 Conquistas · 🎯 Missões · 👨‍👩‍👧 Ranking</button></div>
+    <div id="menuMeta"><div class="meta-pill" id="menuRecord">🏆 Recorde: —</div><div class="meta-pill" id="menuStars">⭐ Missões: 0</div><button id="btnMeta">🏅 Conquistas · 🎯 Missões · 👨‍👩‍👧 Ranking</button><button id="btnTvMenu" aria-label="Jogar na Smart TV, transmitindo direto do celular" title="Jogar na Smart TV (C)">📺 Jogar na TV</button></div>
     <div id="heroes" role="group" aria-label="Escolhe o teu herói"></div>
     <div id="menuBottom">
       <div>
@@ -782,6 +960,7 @@
       <p>Respira fundo… a corrida te espera.</p>
       <div class="btn-row">
         <button class="big-btn btn-green" id="btnResume">Continuar ▶</button>
+        <button class="big-btn btn-blue" id="btnTvPause" aria-label="Jogar na Smart TV, transmitindo direto do celular">📺 TV</button>
         <button class="big-btn btn-purple" id="btnMenuPause">Heróis</button>
       </div>
     </div>
@@ -857,6 +1036,42 @@
       </div>
       <div class="btn-row">
         <button class="big-btn btn-green" id="btnMetaClose">Voltar ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay card-wrap" id="tv" role="dialog" aria-modal="true" aria-labelledby="tvTitle">
+    <div class="card" id="tvCard">
+      <h2 id="tvTitle">📺 Jogar na Smart TV</h2>
+      <p class="tv-sub">A corrida vai pra telona e o <strong>celular continua sendo o controle</strong> 🎮</p>
+      <div class="tv-cols">
+        <div>
+          <h3>🪞 Espelhar a tela <span>(quase toda Smart TV)</span></h3>
+          <ol class="tv-steps">
+            <li><span class="tv-num">1</span><div><strong>Abre a central de controle</strong> — desliza do topo da tela pra baixo (de novo, se precisar).</div></li>
+            <li><span class="tv-num">2</span><div><strong>Toca em “Transmitir”</strong> — também pode se chamar <strong>Cast</strong> ou <strong>Espelhar tela</strong>.</div></li>
+            <li><span class="tv-num">3</span><div><strong>Escolhe a tua Smart TV</strong> na lista — celular e TV na <strong>mesma rede Wi-Fi</strong> 📶.</div></li>
+            <li><span class="tv-num">4</span><div><strong>Volta pro jogo e vira o celular deitado</strong> 📱↻ — pronto, é só jogar olhando pra TV!</div></li>
+          </ol>
+          <p class="tv-note">🏠 <strong>Outro caminho:</strong> <strong>Google Home</strong> → tua TV → <strong>Transmitir tela</strong>. Sem atalho “Transmitir” na central? Edita os atalhos e adiciona ele.</p>
+        </div>
+        <div>
+          <h3>✨ Transmissão direta</h3>
+          <button class="big-btn btn-blue tv-action" id="btnTvCast">📺 Abrir o jogo na TV</button>
+          <p class="tv-status" id="tvStatus" aria-live="polite">Se o navegador achar uma TV compatível, o jogo abre nela. Pra comandar com o celular, espelhar é o caminho garantido 👈</p>
+          <button class="big-btn btn-purple tv-action" id="btnTvFullscreen">⛶ Tela cheia na TV</button>
+          <p class="tv-warn">⚠️ Espelhar pode ter um <strong>atrasozinho</strong> — pula um tiquinho antes! <strong>Perto do roteador</strong> ajuda. O som vai pra TV 🔊</p>
+        </div>
+      </div>
+      <div class="tv-pad">
+        <div>
+          <strong>🎮 Modo Controle TV</strong>
+          <span>Corrida no centro, grips nas laterais, botões gigantes. No espelhamento a TV mostra a mesma tela — o controle aparece nela também. Fica salvo aqui.</span>
+        </div>
+        <button id="btnPadPanel" aria-pressed="false" aria-label="Ligar ou desligar o Modo Controle TV">Ligar 🎮</button>
+      </div>
+      <div class="btn-row">
+        <button class="big-btn btn-green" id="btnTvClose">Voltar ▶</button>
       </div>
     </div>
   </div>
@@ -2326,7 +2541,7 @@ const SAVE_KEY = "joaoTurboSaveV1";
 const fmtPts = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 function defaultSave() {
   return { best: WORLDS.map(() => 0), bestAll: 0, bestJourney: 0, medals: WORLDS.map(() => 0),
-           missionStars: 0, missions: null, ranking: [], lastName: "João", journey: null };
+           missionStars: 0, missions: null, ranking: [], lastName: "João", journey: null, padMode: false };
 }
 let SAVE = defaultSave();
 try {
@@ -2721,8 +2936,9 @@ function renderMeta() {
 
 /* ---------------- Fluxo do jogo ---------------- */
 function showOverlay(id) {
-  ["menu", "countdown", "math", "secret", "pause", "finish", "gameover", "final", "meta"].forEach(o =>
+  ["menu", "countdown", "math", "secret", "pause", "finish", "gameover", "final", "meta", "tv"].forEach(o =>
     $(o).classList.toggle("show", o === id));
+  document.body.classList.toggle("tv-open", id === "tv");
 }
 function toMenu() {
   state = "menu";
@@ -5620,7 +5836,7 @@ function buildMenu() {
 
 /* ---------------- Entradas ---------------- */
 function bindHold(el, press, release) {
-  const on = e => { e.preventDefault(); el.classList.add("pressed"); try { el.setPointerCapture(e.pointerId); } catch (_) {} press(); };
+  const on = e => { e.preventDefault(); el.classList.add("pressed"); padBuzz(16); try { el.setPointerCapture(e.pointerId); } catch (_) {} press(); };
   const off = e => { e.preventDefault(); el.classList.remove("pressed"); release(); };
   el.addEventListener("pointerdown", on);
   el.addEventListener("pointerup", off);
@@ -5629,7 +5845,7 @@ function bindHold(el, press, release) {
 }
 bindHold($("btnJump"), pressJump, releaseJump);
 bindHold($("btnSlide"), pressSlide, releaseSlide);
-$("btnPower").addEventListener("pointerdown", e => { e.preventDefault(); pressPower(); });
+$("btnPower").addEventListener("pointerdown", e => { e.preventDefault(); padBuzz(22); pressPower(); });
 
 $("btnPlay").addEventListener("click", playFromMenu);
 $("btnRestart").addEventListener("click", () => { AudioFX.init(); startJourney(); });
@@ -5705,6 +5921,7 @@ function syncFullscreenBtn() {
   btn.title = fs ? "Sair da tela cheia (F)" : "Tela cheia (F)";
   const rb = $("btnFullscreenRotate");
   rb.innerHTML = (fs ? FS_COMPRESS : FS_EXPAND) + "<span>" + (fs ? "SAIR DA TELA CHEIA" : "TELA CHEIA") + "</span>";
+  $("btnTvFullscreen").textContent = fs ? "⛶ Sair da tela cheia" : "⛶ Tela cheia na TV";
 }
 async function toggleFullscreen() {
   AudioFX.init();
@@ -5742,8 +5959,124 @@ document.addEventListener("fullscreenchange", syncFullscreenBtn);
 document.addEventListener("webkitfullscreenchange", syncFullscreenBtn);
 syncFullscreenBtn();
 
+/* ---------------- Jogar na Smart TV 📺 ----------------
+   Caminho principal e garantido: espelhar a tela do celular
+   (central de controle do Android / Google Home) — a TV
+   mostra a mesma tela, então o celular comanda de verdade,
+   ainda mais com o Modo Controle TV (grips nas laterais e
+   corrida no centro). Bônus honesto: a Presentation API,
+   quando o navegador oferece uma TV compatível, abre o jogo
+   nela — sem prometer que o celular comanda essa cópia.
+   Se não oferecer, nada quebra: o painel orienta o espelho. */
+let tvReturn = "menu"; // pra onde o Voltar leva: menu ou pausa
+let tvConnection = null;
+function openTvPanel(from) {
+  AudioFX.init();
+  tvReturn = from === "pause" ? "pause" : "menu";
+  showOverlay("tv");
+  AudioFX.tone(880, 0.16, "triangle", 0.1);
+  try { $("btnTvClose").focus({ preventScroll: true }); } catch (_) {}
+}
+function closeTvPanel() {
+  showOverlay(tvReturn); // na pausa, o estado segue "paused" e a corrida espera
+  AudioFX.tone(660, 0.14, "triangle", 0.09);
+}
+function tvStatus(msg) { $("tvStatus").textContent = msg; }
+function syncTvCastBtn() {
+  $("btnTvCast").textContent = tvConnection ? "⏹ Parar a transmissão" : "📺 Abrir o jogo na TV";
+}
+async function tryTvCast() {
+  const btn = $("btnTvCast");
+  if (tvConnection) {
+    try { tvConnection.terminate(); } catch (_) {}
+    tvConnection = null;
+    syncTvCastBtn();
+    tvStatus("Transmissão encerrada. Pra voltar pra telona, transmite de novo ou espelha a tela pelos passos ao lado 👈");
+    return;
+  }
+  if (!window.PresentationRequest) {
+    tvStatus("Este navegador não tem transmissão direta 😅 Sem problema: espelha a tela pelos passos ao lado — a corrida aparece na TV do mesmo jeito! 📺");
+    return;
+  }
+  btn.disabled = true;
+  tvStatus("Procurando a tua TV… 📺 Se aparecer uma lista, escolhe a TV nela.");
+  try {
+    const request = new PresentationRequest([location.href]);
+    const connection = await request.start();
+    tvConnection = connection;
+    syncTvCastBtn();
+    tvStatus("📺 O jogo abriu na TV! Pra jogar com o celular como controle, espelha a tela pelos passos ao lado e liga o Modo Controle 🎮 — aí o comando é garantido.");
+    const onEnd = () => {
+      if (tvConnection === connection) {
+        tvConnection = null;
+        syncTvCastBtn();
+        tvStatus("A transmissão pra TV terminou. Pra voltar, transmite de novo ou espelha a tela pelos passos ao lado 👈");
+      }
+    };
+    connection.addEventListener("close", onEnd);
+    connection.addEventListener("terminate", onEnd);
+  } catch (_) {
+    // Sem TV compatível, lista cancelada ou navegador sem
+    // permissão aqui: cai pro espelhamento, sem susto.
+    tvConnection = null;
+    syncTvCastBtn();
+    tvStatus("Nenhuma TV foi escolhida — sem problema! Espelha a tela do celular pelos passos ao lado, que funciona em quase toda Smart TV 👈");
+  } finally {
+    btn.disabled = false;
+  }
+}
+$("btnTvMenu").addEventListener("click", () => openTvPanel("menu"));
+$("btnTvPause").addEventListener("click", () => openTvPanel("pause"));
+$("btnTvClose").addEventListener("click", closeTvPanel);
+$("btnTvCast").addEventListener("click", tryTvCast);
+$("btnTvFullscreen").addEventListener("click", toggleFullscreen);
+
+/* ---------------- Modo Controle TV 🎮 ----------------
+   Joypad neon nas laterais com a corrida inteira no centro —
+   pensado pro espelhamento, em que a TV mostra a mesma tela
+   do celular. Liga/desliga no painel da TV ou durante a
+   corrida, sem sair dela, e a preferência fica salva. */
+function padBuzz(ms) {
+  if (!document.body.classList.contains("pad-mode") || AudioFX.muted) return;
+  if (navigator.vibrate) { try { navigator.vibrate(ms || 16); } catch (_) {} }
+}
+function syncPadModeUI() {
+  const on = !!SAVE.padMode;
+  document.body.classList.toggle("pad-mode", on);
+  const t = $("btnPadToggle");
+  t.textContent = on ? "🎮 Ligado ✓" : "🎮 Controle";
+  t.setAttribute("aria-pressed", on ? "true" : "false");
+  t.setAttribute("aria-label", on
+    ? "Desligar o Modo Controle TV e voltar aos botões normais"
+    : "Ligar o Modo Controle TV, controle de videogame nas laterais");
+  const p = $("btnPadPanel");
+  p.textContent = on ? "Desligar ✓" : "Ligar 🎮";
+  p.setAttribute("aria-pressed", on ? "true" : "false");
+}
+function setPadMode(on, announce) {
+  SAVE.padMode = !!on;
+  persistSave();
+  syncPadModeUI();
+  if (announce) {
+    AudioFX.init();
+    AudioFX.tone(on ? 990 : 620, 0.16, "triangle", 0.1);
+    if (on) padBuzz(24);
+    toast(on ? "🎮 Modo Controle TV ligado! Botões gigantes nas laterais!"
+             : "🎮 Modo Controle desligado — botões normais de volta.", 2000);
+  }
+}
+function togglePadMode() { setPadMode(!SAVE.padMode, true); }
+$("btnPadToggle").addEventListener("click", togglePadMode);
+$("btnPadPanel").addEventListener("click", togglePadMode);
+syncPadModeUI(); // aplica a preferência salva neste aparelho
+
 window.addEventListener("keydown", e => {
   if (["Space", "ArrowUp", "ArrowDown"].includes(e.code)) e.preventDefault();
+  if ($("tv").classList.contains("show")) {
+    // Com o painel da TV aberto, só fecha — nada de largar a corrida atrás dele
+    if (e.code === "Escape" || e.code === "KeyP") closeTvPanel();
+    return;
+  }
   if (e.repeat) return;
   AudioFX.init();
   if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") {
@@ -5759,6 +6092,11 @@ window.addEventListener("keydown", e => {
     cycleTrack();
   } else if (e.code === "KeyF") {
     toggleFullscreen();
+  } else if (e.code === "KeyC") {
+    if (state === "menu") openTvPanel("menu");
+    else if (state === "paused") openTvPanel("pause");
+  } else if (e.code === "KeyG") {
+    togglePadMode();
   } else if (e.code === "KeyP" || e.code === "Escape") {
     if (state === "playing") pauseGame(); else if (state === "paused") resumeGame();
   } else if (state === "menu" && ["Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6"].includes(e.code)) {
@@ -5796,6 +6134,10 @@ window.JOAO_TURBO = {
   get track() { return TRACKS[AudioFX.trackIdx].name; },
   get tracks() { return TRACKS.map(t => t.name); },
   get muted() { return AudioFX.muted; },
+  get padMode() { return !!SAVE.padMode; },
+  togglePad: () => { togglePadMode(); return !!SAVE.padMode; },
+  get tvPanel() { return $("tv").classList.contains("show"); },
+  openTv: () => openTvPanel(state === "paused" ? "pause" : "menu"),
   nextTrack: () => { cycleTrack(); return TRACKS[AudioFX.trackIdx].name; },
   toggleMute: () => { toggleMute(); return AudioFX.muted; },
   get questions() { return QUESTIONS.length; },
